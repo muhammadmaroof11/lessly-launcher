@@ -44,7 +44,7 @@ internal fun IntroPage1(
         ) {
             Text(
                 modifier = Modifier.padding(horizontal = Dimens.APP_HORIZONTAL_SPACING),
-                text = stringResource(R.string.app_name),
+                text = stringResource(R.string.focus_launcher_name),
                 fontSize = 28.sp,
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center,
