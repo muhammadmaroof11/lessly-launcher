@@ -47,6 +47,30 @@ class PreferenceHelper @Inject constructor(
 
     fun getMainPreferencesFlow(): Flow<MainPreferences> = observe { it.toMain() }
 
+    suspend fun chooseBackground(source: WallpaperSource, newPhoto: Boolean = false) {
+        preferences.edit {
+            Prefs.wallpaperSource.write(it, source)
+            if (newPhoto) Prefs.photoVersion.write(it, it[Prefs.photoVersion] + 1L)
+            if (!it[Prefs.enableWallpaper] && !it[Prefs.enableWallpaperOnDrawer]) {
+                Prefs.enableWallpaper.write(it, true)
+            }
+            // A theme change must never replace the system wallpaper behind a chosen source.
+            Prefs.setWallpaperToThemeColor.write(it, false)
+            if (source == WallpaperSource.Aurora) Prefs.lightTextOnWallpaper.write(it, true)
+        }
+    }
+
+    suspend fun forgetPhoto() {
+        preferences.edit {
+            Prefs.photoVersion.write(it, 0L)
+            if (it[Prefs.wallpaperSource] == WallpaperSource.Photo) {
+                Prefs.wallpaperSource.write(it, WallpaperSource.Phone)
+                Prefs.enableWallpaper.write(it, false)
+                Prefs.enableWallpaperOnDrawer.write(it, false)
+            }
+        }
+    }
+
     fun getHomePreferencesFlow(): Flow<HomePreferences> = observe { it.toHome() }
 
     fun getSearchPreferencesFlow(): Flow<SearchPreferences> = observe { it.toSearch() }
@@ -180,6 +204,8 @@ class PreferenceHelper @Inject constructor(
         dynamicTheme = this[Prefs.dynamicTheme],
         blackTheme = this[Prefs.blackTheme],
         setWallpaperToThemeColor = this[Prefs.setWallpaperToThemeColor],
+        wallpaperSource = this[Prefs.wallpaperSource],
+        photoVersion = this[Prefs.photoVersion],
         enableWallpaper = this[Prefs.enableWallpaper],
         enableWallpaperOnDrawer = this[Prefs.enableWallpaperOnDrawer],
         dimWallpaper = this[Prefs.dimWallpaper],
@@ -336,6 +362,8 @@ object Prefs {
     val dynamicTheme = boolPref("KEY_DYNAMIC_THEME", false)
     val blackTheme = boolPref("KEY_BLACK_THEME", false)
     val setWallpaperToThemeColor = boolPref("KEY_SET_WALLPAPER_TO_THEME_COLOR", false)
+    val wallpaperSource = enumPref("FOCUS_BACKGROUND", WallpaperSource.Phone)
+    val photoVersion = longPref("FOCUS_PHOTO_VERSION", 0L)
     val enableWallpaper = boolPref("KEY_ENABLE_WALLPAPER", false)
     val enableWallpaperOnDrawer = boolPref("KEY_ENABLE_WALLPAPER_ON_DRAWER", false)
     val dimWallpaper = boolPref("KEY_DIM_WALLPAPER", false)

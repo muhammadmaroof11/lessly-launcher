@@ -269,6 +269,9 @@ fun CustomisationScreen(
                 }
             }
 
+            HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
+            BackgroundOptions(state, viewModel)
+
             ToggleItem(
                 title = stringResource(R.string.enable_wallpaper),
                 isChecked = state.enableWallpaper,

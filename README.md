@@ -10,6 +10,8 @@ An independent Android launcher based on [Minimo](https://github.com/VaibhavLakh
 
 ## Start on Home
 
+- **Background** — Long-press empty space, open **Customisation** and choose **Phone** for the current Android wallpaper, **Photo** for a private image or **Aurora** for a gently moving background. Home and drawer visibility are independent.
+
 - **Clock** — The ring shows remaining battery. Tap the time to open alarms or the date to open your calendar. Clock visibility, alignment, format, battery ring and quick buttons are in **Settings → Customization**.
 - **Quick buttons** — Tap Phone, All apps or Camera. Long-press a button to replace it with a favorite contact, an app or shortcut, or a new calendar event. Choose **Restore default** to remove the assignment.
 - **Favorite contacts** — Pick one number using the system picker or enter a name and number manually. Choose a prefilled dialer, a text draft or a direct call. Direct calls require your explicit choice and Android Phone permission. Texts always open a composer for review.

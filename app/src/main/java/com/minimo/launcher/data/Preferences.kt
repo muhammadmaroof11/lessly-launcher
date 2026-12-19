@@ -22,6 +22,8 @@ data class SearchPreferences(
     val searchBarBorderPercent: Int
 )
 
+enum class WallpaperSource { Phone, Photo, Aurora }
+
 data class MainPreferences(
     val themeMode: ThemeMode,
     val fontPreference: String,
@@ -31,6 +33,8 @@ data class MainPreferences(
     val dynamicTheme: Boolean,
     val blackTheme: Boolean,
     val setWallpaperToThemeColor: Boolean,
+    val wallpaperSource: WallpaperSource,
+    val photoVersion: Long,
     val enableWallpaper: Boolean,
     val enableWallpaperOnDrawer: Boolean,
     val dimWallpaper: Boolean,

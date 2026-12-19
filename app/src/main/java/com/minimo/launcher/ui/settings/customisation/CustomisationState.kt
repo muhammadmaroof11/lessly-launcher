@@ -1,5 +1,7 @@
 package com.minimo.launcher.ui.settings.customisation
 
+import com.minimo.launcher.data.WallpaperSource
+
 import com.minimo.launcher.data.CustomFont
 import com.minimo.launcher.ui.theme.ThemeMode
 import com.minimo.launcher.utils.AppIconAlignment
@@ -48,6 +50,10 @@ data class CustomisationState(
     val blackTheme: Boolean = false,
     val setWallpaperToThemeColor: Boolean = false,
     val enableWallpaper: Boolean = false,
+    val wallpaperSource: WallpaperSource = WallpaperSource.Phone,
+    val photoVersion: Long = 0L,
+    val importingPhoto: Boolean = false,
+    val photoError: Boolean = false,
     val enableWallpaperOnDrawer: Boolean = false,
     val homeClockMode: HomeClockMode? = null,
     val doubleTapToLock: Boolean = false,

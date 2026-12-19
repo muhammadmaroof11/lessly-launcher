@@ -1,5 +1,5 @@
 <resources>
-    <string name="focus_update">A battery ring now surrounds your home clock. Tap the time for alarms or the date for your calendar.\n\nLong-press any bottom button to assign an app, a shortcut or a favorite contact. Direct calling is optional.</string>
+    <string name="focus_update">Long-press empty space and open Customisation to try Aurora, choose a photo or show your phone wallpaper.\n\nTap the clock for alarms or the date for your calendar. Long-press a bottom button to add a favourite contact or shortcut.</string>
     <string name="focus_ring">Battery ring around time</string>
     <string name="focus_buttons">Show quick buttons</string>
     <string name="quick_phone">Phone</string>

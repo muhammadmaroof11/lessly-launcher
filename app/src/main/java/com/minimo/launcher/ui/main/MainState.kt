@@ -1,5 +1,7 @@
 package com.minimo.launcher.ui.main
 
+import com.minimo.launcher.data.WallpaperSource
+
 import com.minimo.launcher.ui.theme.ThemeMode
 import com.minimo.launcher.utils.Constants
 import com.minimo.launcher.utils.ScreenOrientation
@@ -15,6 +17,8 @@ data class MainState(
     val blackTheme: Boolean = false,
     val setWallpaperToThemeColor: Boolean = false,
     val enableWallpaper: Boolean = false,
+    val wallpaperSource: WallpaperSource = WallpaperSource.Phone,
+    val photoVersion: Long = 0L,
     val enableWallpaperOnDrawer: Boolean = false,
     val dimWallpaper: Boolean = false,
     val dimWallpaperPercentage: Int = Constants.DEFAULT_DIM_WALLPAPER_PERCENTAGE,

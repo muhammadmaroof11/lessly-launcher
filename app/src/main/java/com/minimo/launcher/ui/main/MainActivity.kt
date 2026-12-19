@@ -130,6 +130,7 @@ class MainActivity : ComponentActivity() {
                         .fillMaxSize()
                         .background(backgroundColor)
                 ) {
+                    LauncherBackground(state, visible = enableWallpaperOnCurrentScreen)
                     AppNavGraph(
                         navController = navController,
                         homeViewModel = homeViewModel,

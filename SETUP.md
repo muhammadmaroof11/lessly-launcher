@@ -8,6 +8,16 @@ The clock and battery ring are on by default. Tap the time for alarms or the dat
 
 The three buttons start as Phone, All apps and Camera. Long-press any button to choose an app, a pinned shortcut, a favorite contact or a new calendar event. To delete an assignment, long-press the button and choose **Restore default**. Hiding the row preserves its assignments.
 
+## Choose a background
+
+Long-press empty space on Home, open **Customisation** and scroll to **Background**.
+
+- **Phone** shows the current Android wallpaper, including live wallpapers. **Open live wallpapers** opens Android’s chooser or your phone’s wallpaper picker, depending on the device. Applying a wallpaper there changes it system-wide. Some phones need a live wallpaper provider installed.
+- **Photo** opens the Android image picker. Minimo keeps one resized copy in private storage and fills the screen with a centre crop. Select **Change photo** to replace it or **Remove copy** to delete it and return to a plain background. The original stays in your gallery.
+- **Aurora** draws a moving gradient in Minimo. It pauses when you leave the launcher, turn on battery saver or disable Android animations. Selecting Aurora enables light text for contrast.
+
+Selecting a background turns on Home if both surfaces were off. Use the Home and drawer switches to choose where it appears. Turn both off for a plain screen. **Dim Wallpaper** and the light text switch help with contrast. Selecting a source turns off the original **Set Wallpaper to Theme Colour** option, which can overwrite Android’s wallpaper.
+
 ## Add a favorite contact
 
 1. Long-press a bottom button and select **Favorite contact**.

@@ -6,6 +6,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.minimo.launcher.R
 import com.minimo.launcher.data.AppInfoDao
+import com.minimo.launcher.data.BackgroundPhoto
+import com.minimo.launcher.data.WallpaperSource
 import com.minimo.launcher.data.CustomFont
 import com.minimo.launcher.data.CustomFonts
 import com.minimo.launcher.data.FontImportException
@@ -111,6 +113,8 @@ class CustomisationViewModel @Inject constructor(
                         blackTheme = main.blackTheme,
                         setWallpaperToThemeColor = main.setWallpaperToThemeColor,
                         enableWallpaper = main.enableWallpaper,
+                        wallpaperSource = main.wallpaperSource,
+                        photoVersion = main.photoVersion,
                         enableWallpaperOnDrawer = main.enableWallpaperOnDrawer,
                         lightTextOnWallpaper = main.lightTextOnWallpaper,
                         dimWallpaper = main.dimWallpaper,
@@ -316,6 +320,36 @@ class CustomisationViewModel @Inject constructor(
 
     fun onToggleDynamicTheme() = save(Prefs.dynamicTheme, !_state.value.dynamicTheme)
     fun onToggleBlackTheme() = save(Prefs.blackTheme, !_state.value.blackTheme)
+    fun chooseBackground(source: WallpaperSource) {
+        viewModelScope.launch { preferenceHelper.chooseBackground(source) }
+    }
+
+    fun importPhoto(uri: Uri) {
+        if (_state.value.importingPhoto) return
+        viewModelScope.launch {
+            _state.update { it.copy(importingPhoto = true, photoError = false) }
+            try {
+                withContext(Dispatchers.IO) { BackgroundPhoto.save(context, uri) }
+                preferenceHelper.chooseBackground(WallpaperSource.Photo, newPhoto = true)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                _state.update { it.copy(photoError = true) }
+            } finally {
+                _state.update { it.copy(importingPhoto = false) }
+            }
+        }
+    }
+
+    fun removePhoto() {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { BackgroundPhoto.remove(context) }
+            preferenceHelper.forgetPhoto()
+        }
+    }
+
+    fun clearPhotoError() = _state.update { it.copy(photoError = false) }
+
     fun onToggleSetWallpaperToThemeColor() =
         save(Prefs.setWallpaperToThemeColor, !_state.value.setWallpaperToThemeColor)
 

@@ -42,6 +42,8 @@ class MainViewModel @Inject constructor(
                             blackTheme = prefs.blackTheme,
                             setWallpaperToThemeColor = prefs.setWallpaperToThemeColor,
                             enableWallpaper = prefs.enableWallpaper,
+                            wallpaperSource = prefs.wallpaperSource,
+                            photoVersion = prefs.photoVersion,
                             enableWallpaperOnDrawer = prefs.enableWallpaperOnDrawer,
                             dimWallpaper = prefs.dimWallpaper,
                             dimWallpaperPercentage = prefs.dimWallpaperPercentage,
