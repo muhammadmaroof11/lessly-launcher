@@ -1,28 +1,28 @@
-<img src="docs/lessly.png" width="84" alt="Lessly Launcher logo">
+<img src="docs/lessly.png" width="72" alt="Lessly Launcher logo">
 
 # Lessly Launcher
 
-**Less scrolling. More living.**
+An Android home screen for anyone who picks up their phone to check the time and ends up scrolling. Keep a favorite contact one tap away, pause before opening a distracting app, or set a daily limit on minutes and opens.
 
-A text-first Android launcher with optional daily limits for distracting apps and one-tap access to the people and shortcuts you choose. Based on [Minimo](https://github.com/VaibhavLakhera/minimo-launcher) by Vaibhav Lakhera and contributors. No subscription or account required.
+**[Download the Android APK](https://github.com/muhammadmaroof11/lessly-launcher/releases/latest/download/Lessly-Launcher.apk)** · [Release notes and checksum](https://github.com/muhammadmaroof11/lessly-launcher/releases/latest) · [Setup guide](SETUP.md)
+
+Android 8.0 or newer. Free and open source, based on [Minimo](https://github.com/VaibhavLakhera/minimo-launcher). No account or subscription required.
 
 <p align="center">
   <a href="https://cdn.jsdelivr.net/gh/muhammadmaroof11/lessly-launcher@d70bfa0fb10c9f2a2cf095577064fd2daf4be29a/docs/demo.mp4">
-    <img src="docs/demo.gif" width="640" alt="Watch the Lessly Launcher walkthrough (2 minutes 25 seconds). Preview of the text-only home screen, app search and five-second launch delay.">
+    <img src="docs/demo.gif" width="640" alt="Watch the Lessly Launcher walkthrough. Preview of the home screen, app search and five-second launch delay.">
   </a>
 </p>
 
 [**Watch the walkthrough (2:25)**](https://cdn.jsdelivr.net/gh/muhammadmaroof11/lessly-launcher@d70bfa0fb10c9f2a2cf095577064fd2daf4be29a/docs/demo.mp4) · [Download MP4](https://raw.githubusercontent.com/muhammadmaroof11/lessly-launcher/d70bfa0fb10c9f2a2cf095577064fd2daf4be29a/docs/demo.mp4) · [English subtitles](docs/demo.en.srt)
 
-See why Lessly puts the clock and a few app names on a black screen, how to keep a favorite contact close, and where a five-second pause can help you decide whether to play.
-
 [0:26 · Home and quick buttons](https://cdn.jsdelivr.net/gh/muhammadmaroof11/lessly-launcher@d70bfa0fb10c9f2a2cf095577064fd2daf4be29a/docs/demo.mp4#t=26) · [1:06 · Game delays and time limits](https://cdn.jsdelivr.net/gh/muhammadmaroof11/lessly-launcher@d70bfa0fb10c9f2a2cf095577064fd2daf4be29a/docs/demo.mp4#t=66) · [1:38 · Daily opens](https://cdn.jsdelivr.net/gh/muhammadmaroof11/lessly-launcher@d70bfa0fb10c9f2a2cf095577064fd2daf4be29a/docs/demo.mp4#t=98) · [2:02 · One extra open](https://cdn.jsdelivr.net/gh/muhammadmaroof11/lessly-launcher@d70bfa0fb10c9f2a2cf095577064fd2daf4be29a/docs/demo.mp4#t=122)
 
-[**Download Lessly Launcher for Android**](https://github.com/muhammadmaroof11/lessly-launcher/releases/latest) · Android 8.0 or newer
+## Try it on your phone
 
-Already using Minimo Focus? Install the Lessly APK over your existing app to keep your settings. The app ID and signing key are unchanged.
+Open `Lessly-Launcher.apk` on your phone to install it. You can try Lessly before making it your default Home app. To start small, swipe up, long-press one app and choose **Delay and limits**. Set a five-second delay and tap **Save**.
 
-Choose the **.apk** file under **Assets** and open it on your phone. You can try Lessly Launcher before making it your default Home app. See the [setup guide](SETUP.md) for optional permissions and app limits.
+If you're updating from Minimo Focus, install Lessly over your existing app to keep your settings. The app ID and signing key are unchanged.
 
 <p align="center">
   <img src="docs/home.png" width="23%" alt="Home with a live battery ring and a favorite contact">
@@ -31,9 +31,8 @@ Choose the **.apk** file under **Assets** and open it on your phone. You can try
   <img src="docs/contact.png" width="23%" alt="Contact setup showing the direct-call option with a fictional number">
 </p>
 
-## Start on Home
-- **Background** — Long-press empty space, open **Customisation** and choose **Phone** for the current Android wallpaper, **Photo** for a private image or **Aurora** for a gently moving background. Home and drawer visibility are independent.
-
+## Make Home your own
+- **Background** — Long-press empty space, open **Customization** and choose **Phone** for the current Android wallpaper, **Photo** for a private image or **Aurora** for a gently moving background. Home and drawer visibility are independent.
 - **Clock** — The ring shows remaining battery. Tap the time to open alarms or the date to open your calendar. Clock visibility, alignment, format, battery ring and quick buttons are in **Settings → Customization**.
 - **Quick buttons** — Turn on **Show quick buttons** during setup or later in **Customization** to add Phone, All apps and Camera. Long-press a button to replace it with a favorite contact, an app or shortcut, or a new calendar event. Choose **Restore default** to remove the assignment.
 - **Favorite contacts** — Pick one number using the system picker or enter a name and number manually. Choose a prefilled dialer, a text draft or a direct call. Direct calls require your explicit choice and Android Phone permission. Texts always open a composer for review.
@@ -54,7 +53,7 @@ Counts reset at local midnight. Only launches through Lessly count. Links, notif
 
 ## Permissions and limitations
 
-All new controls are optional. The launcher does not request full contacts or call-log access. Each chosen contact name and number is saved locally until replaced, reset or cleared. It does not automatically follow edits to your address book. Check the number before enabling one-tap calling.
+App limits and quick buttons are optional. The launcher does not request full contacts or call-log access. Each chosen contact name and number is saved locally until replaced, reset or cleared. It does not automatically follow edits to your address book. Check the number before enabling one-tap calling.
 
 **Lessly Focus timer** uses Android Accessibility window-change events to identify the foreground package and return Home at the limit. The service does not request the screen hierarchy. Daily totals are local. **Notification access** lets the filter snooze ordinary alerts during the chosen hours. The filter does not save message contents. The upstream weather widget can use the internet.
 
