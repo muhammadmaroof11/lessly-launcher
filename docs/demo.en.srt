@@ -28,11 +28,21 @@ the Focus timer takes you home.
 Your limit resets at midnight.
 
 7
-00:00:28,070 --> 00:00:31,260
+00:00:27,960 --> 00:00:30,550
+You can also limit how often
+you open an app.
+
+8
+00:00:31,380 --> 00:00:34,690
+Need one more look? Type a reason
+to open it just once.
+
+9
+00:00:36,280 --> 00:00:39,470
 Keep the people and shortcuts
 you need just one tap away.
 
-8
-00:00:32,500 --> 00:00:37,442
+10
+00:00:40,510 --> 00:00:45,452
 Get Lessly Launcher on GitHub.
 Free and open source. No subscription.
