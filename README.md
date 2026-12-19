@@ -2,6 +2,12 @@
 
 An independent Android launcher based on [Minimo](https://github.com/VaibhavLakhera/minimo-launcher) by Vaibhav Lakhera and contributors. It keeps the text-first home screen and adds optional limits for distracting apps, plus quick access to people and everyday tasks. No subscription or account required.
 
+<p align="center">
+  <img src="docs/home.png" width="30%" alt="Home with a live battery ring and a favorite contact">
+  <img src="docs/actions.png" width="30%" alt="Long-press menu for a Home button">
+  <img src="docs/contact.png" width="30%" alt="Contact setup showing the direct-call option with a fictional number">
+</p>
+
 ## Start on Home
 
 - **Clock** — The ring shows remaining battery. Tap the time to open alarms or the date to open your calendar. Clock visibility, alignment, format, battery ring and quick buttons are in **Settings → Customization**.
