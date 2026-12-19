@@ -7,14 +7,16 @@
 A text-first Android launcher with optional daily limits for distracting apps and one-tap access to the people and shortcuts you choose. Based on [Minimo](https://github.com/VaibhavLakhera/minimo-launcher) by Vaibhav Lakhera and contributors. No subscription or account required.
 
 <p align="center">
-  <a href="https://cdn.jsdelivr.net/gh/muhammadmaroof11/lessly-launcher@e544ecd0da9a0274c4d6cfec0860fd144f53646c/docs/demo.mp4">
-    <img src="docs/demo.gif" width="640" alt="Watch the 46-second Lessly Launcher demo with narration. See the launch countdown, daily time and open limits, emergency access and quick buttons.">
+  <a href="https://cdn.jsdelivr.net/gh/muhammadmaroof11/lessly-launcher@d70bfa0fb10c9f2a2cf095577064fd2daf4be29a/docs/demo.mp4">
+    <img src="docs/demo.gif" width="640" alt="Watch the Lessly Launcher walkthrough (2 minutes 25 seconds). Preview of the text-only home screen, app search and five-second launch delay.">
   </a>
 </p>
 
-[**Watch the 46-second demo**](https://cdn.jsdelivr.net/gh/muhammadmaroof11/lessly-launcher@e544ecd0da9a0274c4d6cfec0860fd144f53646c/docs/demo.mp4) · [Download MP4](https://raw.githubusercontent.com/muhammadmaroof11/lessly-launcher/e544ecd0da9a0274c4d6cfec0860fd144f53646c/docs/demo.mp4) · [English subtitles](docs/demo.en.srt)
+[**Watch the walkthrough (2:25)**](https://cdn.jsdelivr.net/gh/muhammadmaroof11/lessly-launcher@d70bfa0fb10c9f2a2cf095577064fd2daf4be29a/docs/demo.mp4) · [Download MP4](https://raw.githubusercontent.com/muhammadmaroof11/lessly-launcher/d70bfa0fb10c9f2a2cf095577064fd2daf4be29a/docs/demo.mp4) · [English subtitles](docs/demo.en.srt)
 
-Watch the five-second countdown and see what happens when a game reaches its daily time limit. At 0:28, the demo shows how to track daily opens and request one extra launch. Gameplay is sped up.
+See why Lessly puts the clock and a few app names on a black screen, how to keep a favorite contact close, and where a five-second pause can help you decide whether to play.
+
+[0:26 · Home and quick buttons](https://cdn.jsdelivr.net/gh/muhammadmaroof11/lessly-launcher@d70bfa0fb10c9f2a2cf095577064fd2daf4be29a/docs/demo.mp4#t=26) · [1:06 · Game delays and time limits](https://cdn.jsdelivr.net/gh/muhammadmaroof11/lessly-launcher@d70bfa0fb10c9f2a2cf095577064fd2daf4be29a/docs/demo.mp4#t=66) · [1:38 · Daily opens](https://cdn.jsdelivr.net/gh/muhammadmaroof11/lessly-launcher@d70bfa0fb10c9f2a2cf095577064fd2daf4be29a/docs/demo.mp4#t=98) · [2:02 · One extra open](https://cdn.jsdelivr.net/gh/muhammadmaroof11/lessly-launcher@d70bfa0fb10c9f2a2cf095577064fd2daf4be29a/docs/demo.mp4#t=122)
 
 [**Download Lessly Launcher for Android**](https://github.com/muhammadmaroof11/lessly-launcher/releases/latest) · Android 8.0 or newer
 
