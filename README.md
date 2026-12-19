@@ -7,14 +7,14 @@
 A text-first Android launcher with optional daily limits for distracting apps and one-tap access to the people and shortcuts you choose. Based on [Minimo](https://github.com/VaibhavLakhera/minimo-launcher) by Vaibhav Lakhera and contributors. No subscription or account required.
 
 <p align="center">
-  <a href="https://cdn.jsdelivr.net/gh/muhammadmaroof11/lessly-launcher@v1.39.0-lessly.1/docs/demo.mp4">
-    <img src="docs/demo.gif" width="640" alt="Watch the 38-second Lessly Launcher demo with narration. See a five-second launch delay, a daily game limit and quick buttons on Home.">
+  <a href="https://cdn.jsdelivr.net/gh/muhammadmaroof11/lessly-launcher@e544ecd0da9a0274c4d6cfec0860fd144f53646c/docs/demo.mp4">
+    <img src="docs/demo.gif" width="640" alt="Watch the 46-second Lessly Launcher demo with narration. See the launch countdown, daily time and open limits, emergency access and quick buttons.">
   </a>
 </p>
 
-[**Watch the 38-second demo**](https://cdn.jsdelivr.net/gh/muhammadmaroof11/lessly-launcher@v1.39.0-lessly.1/docs/demo.mp4) · [Download MP4](https://raw.githubusercontent.com/muhammadmaroof11/lessly-launcher/master/docs/demo.mp4) · [English subtitles](docs/demo.en.srt)
+[**Watch the 46-second demo**](https://cdn.jsdelivr.net/gh/muhammadmaroof11/lessly-launcher@e544ecd0da9a0274c4d6cfec0860fd144f53646c/docs/demo.mp4) · [Download MP4](https://raw.githubusercontent.com/muhammadmaroof11/lessly-launcher/e544ecd0da9a0274c4d6cfec0860fd144f53646c/docs/demo.mp4) · [English subtitles](docs/demo.en.srt)
 
-See what happens when you reach a one-minute daily limit and try to open the game again. The countdown runs in real time. Gameplay is sped up.
+Watch the five-second countdown and see what happens when a game reaches its daily time limit. At 0:28, the demo shows how to track daily opens and request one extra launch. Gameplay is sped up.
 
 [**Download Lessly Launcher for Android**](https://github.com/muhammadmaroof11/lessly-launcher/releases/latest) · Android 8.0 or newer
 
