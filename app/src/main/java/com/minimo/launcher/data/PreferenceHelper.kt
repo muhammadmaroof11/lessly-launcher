@@ -194,6 +194,9 @@ class PreferenceHelper @Inject constructor(
         drawerAppsAlignmentVertical = this[Prefs.drawerAppsAlignmentVertical],
         homeClockAlignment = this[Prefs.homeClockAlignment],
         showHomeClock = this[Prefs.showHomeClock],
+        batteryRing = this[Prefs.batteryRing],
+        showQuickButtons = this[Prefs.showQuickButtons],
+        quickButtons = Prefs.quickButtons.map { this[it] },
         homeTimeTextSize = this[Prefs.homeTimeTextSize],
         homeDateTextSize = this[Prefs.homeDateTextSize],
         homeTimeFont = this[Prefs.homeTimeFont],
@@ -372,8 +375,11 @@ object Prefs {
     val hideSettingsIcon = boolPref("KEY_HIDE_SETTINGS_ICON", false)
 
     // Clock and widgets
-    val showHomeClock = boolPref("KEY_SHOW_HOME_CLOCK", false)
-    val homeClockAlignment = enumPref("KEY_HOME_CLOCK_ALIGNMENT", HomeClockAlignment.Start)
+    val showHomeClock = boolPref("KEY_SHOW_HOME_CLOCK", true)
+    val batteryRing = boolPref("FOCUS_BATTERY_RING", true)
+    val showQuickButtons = boolPref("FOCUS_QUICK_BUTTONS", true)
+    val quickButtons = List(3) { stringPref("FOCUS_BUTTON_$it") }
+    val homeClockAlignment = enumPref("KEY_HOME_CLOCK_ALIGNMENT", HomeClockAlignment.Center)
     val homeClockMode = enumPref("KEY_HOME_CLOCK_MODE", HomeClockMode.Full)
     val timeFormat = enumPref("KEY_TIME_FORMAT", HomeTimeFormat.TwelveHour)
     val homeDateFormat = enumPref("KEY_HOME_DATE_FORMAT", HomeDateFormat.Default)
@@ -434,5 +440,5 @@ object Prefs {
     val swipeLeftApp = stringPref("KEY_SWIPE_LEFT_APP_PREFERENCE")
     val swipeRightApp = stringPref("KEY_SWIPE_RIGHT_APP_PREFERENCE")
     val appTargets =
-        listOf(clockApp, batteryApp, calendarApp, screenTimeApp, swipeLeftApp, swipeRightApp)
+        listOf(clockApp, batteryApp, calendarApp, screenTimeApp, swipeLeftApp, swipeRightApp) + quickButtons
 }

@@ -1,75 +1,36 @@
-# Minimo
+# Minimo Focus
 
-Minimo is a free, open-source minimalist launcher for Android. It replaces cluttered icon grids with
-a clean, text-first home screen and a fast app drawer, helping you cut down screen time, avoid
-distractions, and use your phone with intention.
+An independent Android launcher based on [Minimo](https://github.com/VaibhavLakhera/minimo-launcher) by Vaibhav Lakhera and contributors. It keeps the text-first home screen and adds optional limits for distracting apps, plus quick access to people and everyday tasks. No subscription or account required.
 
-## Screenshots:
+## Start on Home
 
-<p align="center">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/01.png" alt="Screenshot 1" width="28%" />
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/02.png" alt="Screenshot 2" width="28%" />
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/03.png" alt="Screenshot 3" width="28%" />
-</p>
+- **Clock** — The ring shows remaining battery. Tap the time to open alarms or the date to open your calendar. Clock visibility, alignment, format, battery ring and quick buttons are in **Settings → Customization**.
+- **Quick buttons** — Tap Phone, All apps or Camera. Long-press a button to replace it with a favorite contact, an app or shortcut, or a new calendar event. Choose **Restore default** to remove the assignment.
+- **Favorite contacts** — Pick one number using the system picker or enter a name and number manually. Choose a prefilled dialer, a text draft or a direct call. Direct calls require your explicit choice and Android Phone permission. Texts always open a composer for review.
+- **App limits** — Long-press an app and choose **Delay and limits**. Assign a delay in seconds and a daily total in minutes. Add a session reminder, scheduled block or quiet hours if you want them. Zero or blank turns a numeric limit off.
 
-<p align="center">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/04.png" alt="Screenshot 4" width="28%" />
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/05.png" alt="Screenshot 5" width="28%" />
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/06.png" alt="Screenshot 6" width="28%" />
-</p>
+## Permissions and limitations
 
-## Key Features:
+All new controls are optional. The launcher does not request full contacts or call-log access. Each chosen contact name and number is saved locally until replaced, reset or cleared. It does not automatically follow edits to your address book. Check the number before enabling one-tap calling.
 
-- **Focus and Digital Wellbeing**: Keep a few favourite apps on the home screen or none at all. Hide
-  distracting apps, add a Launch Delay before an app opens, and track usage with the daily
-  screen-time widget.
-- **Fast App Drawer and Search**: Instant search with "contains" or "starts with" matching,
-  auto-open
-  for a single result, Done to open the first result, A-Z fast scroller, auto-opening keyboard, and
-  a search bar you can move to the bottom or hide.
-- **Folders and App Management**: Group apps into folders, rename or hide apps, reorder favourites,
-  and open app info or uninstall right from the launcher.
-- **Gestures and Shortcuts**: Swipe left or right to open apps, double-tap to lock, Back to open the
-  drawer, long-press to open settings, tap widgets to open apps of your choice, and pin shortcuts
-  and
-  web shortcuts.
-- **Personalisation**: Text-only or icons with icon pack support, custom fonts (.ttf), size, spacing
-  and alignment controls, light, dark, AMOLED black, and Material You dynamic themes, wallpaper
-  dimming, 12/24-hour clock, date format, battery level, notification dots, and hideable status and
-  navigation bars.
-- **Private Space**: Lock, unlock, and open apps from Android Private Space in the app drawer.
-- **Privacy and Open Source**: No ads, no tracking, and no personal data collection. The source code
-  is available to review and contribute to.
+**Minimo Focus timer** uses Android Accessibility window-change events to identify the foreground package and return Home at the limit. The service does not request the screen hierarchy. Daily totals are local. **Notification access** lets the filter snooze ordinary alerts during the chosen hours. The filter does not save message contents. The upstream weather widget can use the internet.
 
-## Download:
+Limits support voluntary self-management. The launch countdown applies inside the launcher. Android may interrupt foreground detection, particularly with overlays, battery restrictions or multiple profiles. An alarm or alert can sound before Android snoozes it. Read the [setup and verification guide](SETUP.md) before relying on limits.
 
-[<img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
-alt="Get it on Google Play"
-height="80">](https://play.google.com/store/apps/details?id=com.minimo.launcher)
-[<img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png"
-alt="Get it on IzzyOnDroid"
-height="80">](https://apt.izzysoft.de/fdroid/index/apk/com.minimo.launcher)
+## Build
 
-## Tech stack & Libraries
+Use Android Studio, JDK 17 or newer compatible with Gradle 9.5, and Android SDK Platform 37. From the repository root run the following with the bundled Gradle wrapper. On Windows use `gradlew.bat`.
 
-- Minimum SDK level 26.
-- Target SDK level 37.
-- [Kotlin](https://kotlinlang.org/) based,
-  utilizing [Coroutines](https://github.com/Kotlin/kotlinx.coroutines) + [Flow](https://kotlin.github.io/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/)
-  for asynchronous operations.
-- Jetpack Libraries:
-  - [Jetpack Compose](https://developer.android.com/compose)
-  - [Lifecycle](https://developer.android.com/jetpack/androidx/releases/lifecycle)
-  - [ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel)
-  - [Navigation](https://developer.android.com/guide/navigation)
-  - [Room](https://developer.android.com/jetpack/androidx/releases/room)
-  - [DataStore](https://developer.android.com/jetpack/androidx/releases/datastore)
-  - [Hilt](https://dagger.dev/hilt/)
-- [Timber](https://github.com/JakeWharton/timber)
+```sh
+./gradlew :app:testFossDebugUnitTest :app:assembleFossDebug
+```
 
-## Socials:
+The debug APK is in `app/build/outputs/apk/foss/debug/`. A release build needs its own signing key. Keep keys outside version control. The application ID is `com.minimo.launcher.personal`, separate from upstream Minimo. Builds signed by different keys cannot upgrade each other in place.
 
-- [Join Reddit](https://www.reddit.com/r/MinimoLauncher)
-- [Join Discord Channel](https://discord.gg/f4wpPppCDk)
-- [X/Twitter](https://x.com/VaibhavLakhera)
-- [LinkedIn](https://www.linkedin.com/in/vaibhav-lakhera/)
+## Contributing
+
+Please include the Android version, expected behavior and steps to reproduce a bug. Use fictional phone numbers in examples and remove personal information from logs and screenshots. File Focus-specific issues in this repository.
+
+## Credits
+
+Based on [Minimo 1.39.0](https://github.com/VaibhavLakhera/minimo-launcher/tree/78055089af5df7a48e30a7621fe9f83ac7906ba9). Distributed under the [MIT license](LICENSE). The upstream project and its maintainers are independent of this fork. The original store listings and donation links belong to upstream Minimo.

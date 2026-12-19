@@ -1,5 +1,9 @@
 package com.minimo.launcher.ui.home.components
 
+import android.content.Intent
+import android.provider.AlarmClock
+import android.provider.CalendarContract
+
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -31,13 +35,12 @@ import com.minimo.launcher.ui.home.HomeScreenState
 import com.minimo.launcher.ui.home.HomeViewModel
 import com.minimo.launcher.ui.theme.Dimens
 import com.minimo.launcher.utils.Constants
-import com.minimo.launcher.utils.openDefaultCalendarApp
-import com.minimo.launcher.utils.openDefaultClockApp
 import com.minimo.launcher.utils.openDigitalWellbeing
 import com.minimo.launcher.utils.openPowerUsageSummary
 
 @Composable
 fun HomeBody(
+    onAllApps: () -> Unit,
     paddingValues: PaddingValues,
     state: HomeScreenState,
     viewModel: HomeViewModel,
@@ -96,9 +99,10 @@ fun HomeBody(
         useDarkNavigationBarIcons = useDarkBottomSheetNavigationBarIcons
     )
 
-    val lazyColumnPadding = remember(systemNavigationHeight, paddingValues) {
+    val bottomInset = max(systemNavigationHeight, paddingValues.calculateBottomPadding())
+    val lazyColumnPadding = remember(bottomInset, state.showQuickButtons) {
         PaddingValues(
-            bottom = max(systemNavigationHeight, paddingValues.calculateBottomPadding()) + 16.dp
+            bottom = if (state.showQuickButtons) 8.dp else bottomInset + 16.dp
         )
     }
 
@@ -124,6 +128,7 @@ fun HomeBody(
             ) {
                 if (state.showHomeClock || state.showBatteryLevel) {
                     TimeAndDateView(
+                        batteryRing = state.batteryRing,
                         horizontalAlignment = state.homeClockAlignment,
                         showHomeClock = state.showHomeClock,
                         clockMode = state.homeClockMode,
@@ -137,12 +142,13 @@ fun HomeBody(
                         textShadow = textShadow,
                         onClockClick = {
                             launchPreferredApp(state.clockAppPreference) {
-                                context.openDefaultClockApp()
+                                viewModel.requestHomeAction(Intent(AlarmClock.ACTION_SHOW_ALARMS))
                             }
                         },
                         onDateClick = {
                             launchPreferredApp(state.calendarAppPreference) {
-                                context.openDefaultCalendarApp()
+                                viewModel.requestHomeAction(Intent(Intent.ACTION_VIEW,
+                                    CalendarContract.CONTENT_URI.buildUpon().appendPath("time").build()))
                             }
                         },
                         onBatteryClick = {
@@ -186,7 +192,7 @@ fun HomeBody(
         LazyColumn(
             state = homeLazyListState,
             modifier = Modifier
-                .fillMaxSize()
+                .weight(1f)
                 .nestedScroll(nestedScrollConnection),
             contentPadding = lazyColumnPadding,
             verticalArrangement = state.appsArrangementVertical
@@ -208,6 +214,9 @@ fun HomeBody(
                 )
             }
 
+        }
+        if (state.showQuickButtons) {
+            QuickButtons(state, viewModel, textColor, bottomInset, onAllApps)
         }
     }
 }

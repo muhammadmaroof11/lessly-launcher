@@ -84,6 +84,8 @@ class CustomisationViewModel @Inject constructor(
                         drawerAppsAlignmentVertical = home.drawerAppsAlignmentVertical,
                         homeClockAlignment = home.homeClockAlignment,
                         showHomeClock = home.showHomeClock,
+                        batteryRing = home.batteryRing,
+                        showQuickButtons = home.showQuickButtons,
                         homeTimeTextSize = home.homeTimeTextSize,
                         homeDateTextSize = home.homeDateTextSize,
                         homeTimeFont = home.homeTimeFont,
@@ -302,6 +304,8 @@ class CustomisationViewModel @Inject constructor(
     fun onHomeTimeFormatChanged(format: HomeTimeFormat) = save(Prefs.timeFormat, format)
     fun onHomeDateFormatChanged(format: HomeDateFormat) = save(Prefs.homeDateFormat, format)
     fun onToggleShowHomeClock() = save(Prefs.showHomeClock, !_state.value.showHomeClock)
+    fun onToggleBatteryRing() = save(Prefs.batteryRing, !_state.value.batteryRing)
+    fun onToggleQuickButtons() = save(Prefs.showQuickButtons, !_state.value.showQuickButtons)
     fun onToggleShowBatteryLevel() = save(Prefs.showBatteryLevel, !_state.value.showBatteryLevel)
     fun onToggleShowStatusBar() = save(Prefs.showStatusBar, !_state.value.showStatusBar)
     fun onToggleShowNavigationBar() = save(Prefs.showNavigationBar, !_state.value.showNavigationBar)

@@ -15,17 +15,21 @@ android {
     ndkVersion = "28.2.13676358"
 
     defaultConfig {
-        applicationId = "com.minimo.launcher"
+        applicationId = "com.minimo.launcher.personal"
         minSdk = 26
         targetSdk = 37
-        versionCode = 180
-        versionName = "1.39.0"
+        versionCode = 181
+        versionName = "1.39.0-focus.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildFeatures {
         buildConfig = true
         compose = true
+    }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
     }
 
     flavorDimensions += "store"
@@ -81,6 +85,8 @@ room {
 val playStoreImplementation by configurations
 
 dependencies {
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.18.1")
     implementation(platform("androidx.compose:compose-bom:2026.09.00"))
 
     implementation("androidx.compose.material3:material3")

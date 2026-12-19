@@ -429,6 +429,18 @@ fun CustomisationScreen(
                 isChecked = state.showHomeClock,
                 onToggleClick = viewModel::onToggleShowHomeClock
             )
+            if (state.showHomeClock && state.homeClockMode != HomeClockMode.DateOnly) {
+                ToggleItem(
+                    title = stringResource(R.string.focus_ring),
+                    isChecked = state.batteryRing,
+                    onToggleClick = viewModel::onToggleBatteryRing
+                )
+            }
+            ToggleItem(
+                title = stringResource(R.string.focus_buttons),
+                isChecked = state.showQuickButtons,
+                onToggleClick = viewModel::onToggleQuickButtons
+            )
             if (state.showHomeClock || state.showBatteryLevel || state.showScreenTimeWidget) {
                 Spacer(modifier = Modifier.height(4.dp))
 

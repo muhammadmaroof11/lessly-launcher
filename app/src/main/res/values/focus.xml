@@ -1,0 +1,6 @@
+<resources>
+    <string name="focus_launcher_name" translatable="false">Minimo Focus</string>
+    <string name="focus_timer_name" translatable="false">Minimo Focus timer</string>
+    <string name="focus_timer_description" translatable="false">Uses window changes to identify the current app, count time for selected apps, show reminders and return Home at your limit. No screen content or text is read. Totals stay on this phone. You can turn the timer off at any time.</string>
+    <string name="focus_editor" translatable="false">Delay and limits</string>
+</resources>

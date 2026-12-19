@@ -2,6 +2,7 @@ package com.minimo.launcher.ui.home
 
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.os.Build
 import android.os.SystemClock
 import android.widget.Toast
@@ -147,7 +148,7 @@ class HomeViewModel @Inject constructor(
         }
 
         viewModelScope.launch {
-            val description = applicationContext.getString(R.string.whats_new_description)
+            val description = applicationContext.getString(R.string.focus_update)
             if (preferenceHelper.claimWhatsNew(BuildConfig.VERSION_CODE, description)) {
                 _state.update { it.copy(whatsNewDescription = description) }
             }
@@ -315,6 +316,9 @@ class HomeViewModel @Inject constructor(
                             drawerAppsArrangementVertical = drawerAppsArrangementVertical,
                             homeClockAlignment = homeClockAlignment,
                             showHomeClock = prefs.showHomeClock,
+                            batteryRing = prefs.batteryRing,
+                            showQuickButtons = prefs.showQuickButtons,
+                            quickButtons = prefs.quickButtons,
                             homeTimeTextSize = prefs.homeTimeTextSize,
                             homeDateTextSize = prefs.homeDateTextSize,
                             homeTimeFont = prefs.homeTimeFont,
@@ -675,19 +679,51 @@ class HomeViewModel @Inject constructor(
         }
     }
 
+    fun setQuickButton(index: Int, value: String) {
+        viewModelScope.launch { preferenceHelper.set(Prefs.quickButtons[index], value) }
+    }
+
     fun onAppLaunchRequest(app: AppInfo) {
+        requestLaunch(app, null)
+    }
+
+    /** Keep the original action (for example a calendar insert) through the countdown. */
+    fun requestHomeAction(intent: Intent) {
+        val target = intent.resolveActivity(applicationContext.packageManager)?.packageName
+        val app = _state.value.allApps.firstOrNull {
+            it.packageName == target && !it.isShortcut &&
+                it.userHandle == android.os.Process.myUserHandle().hashCode()
+        }
+        if (app == null) startHomeAction(intent) else requestLaunch(app, intent)
+    }
+
+    private fun startHomeAction(intent: Intent) {
+        fun start(action: Intent) = runCatching {
+            applicationContext.startActivity(action.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        }.isSuccess
+        if (start(intent)) return
+        if (intent.action == Intent.ACTION_CALL && start(Intent(Intent.ACTION_DIAL, intent.data))) return
+        if (intent.data?.authority == android.provider.CalendarContract.AUTHORITY &&
+            intent.action == Intent.ACTION_VIEW &&
+            start(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_CALENDAR))) return
+        Toast.makeText(applicationContext, R.string.quick_unavailable, Toast.LENGTH_SHORT).show()
+    }
+
+    private fun requestLaunch(app: AppInfo, action: Intent?) {
+        if (com.minimo.launcher.focus.Limits(applicationContext).denied(app)) return
         if (app.launchDelaySeconds > 0) {
             _state.update {
                 it.copy(
                     launchConfirmDialog = PendingAppLaunch(
                         app = app,
+                        action = action,
                         deadlineElapsedRealtimeMillis = SystemClock.elapsedRealtime() +
                                 app.launchDelaySeconds.toLong() * 1_000L
                     )
                 )
             }
         } else {
-            launchApp(app)
+            if (action == null) launchApp(app) else startHomeAction(action)
         }
     }
 
@@ -708,9 +744,11 @@ class HomeViewModel @Inject constructor(
     }
 
     fun onConfirmAppLaunch() {
-        val app = _state.value.launchConfirmDialog?.app ?: return
+        val pending = _state.value.launchConfirmDialog ?: return
+        val app = pending.app
         onDismissAppLaunch()
-        launchApp(app)
+        if (com.minimo.launcher.focus.Limits(applicationContext).denied(app)) return
+        if (pending.action == null) launchApp(app) else startHomeAction(pending.action)
     }
 
     fun onDismissAppLaunch() {

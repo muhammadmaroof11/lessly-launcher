@@ -2,6 +2,10 @@ package com.minimo.launcher.utils
 
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
+import android.app.Notification
+import android.os.Process
+import com.minimo.launcher.focus.Limits
+import java.time.ZonedDateTime
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -18,6 +22,7 @@ class LauncherNotificationListenerService : NotificationListenerService() {
     lateinit var notificationDotsNotifier: NotificationDotsNotifier
 
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private val limits by lazy { Limits(this) }
 
     // Cache to keep track of active notifications without making repeated IPC calls.
     // Maps (PackageName, UserHandle) -> Set of Notification Keys
@@ -46,6 +51,15 @@ class LauncherNotificationListenerService : NotificationListenerService() {
         if (sbn == null) return
 
         val packageName = sbn.packageName ?: return
+        // Defer only ordinary alerts from selected personal apps. Android
+        // re-posts them after quiet hours. Never persist notification contents.
+        if (sbn.user == Process.myUserHandle() && sbn.isClearable && !sbn.isOngoing &&
+            sbn.notification.category !in setOf(Notification.CATEGORY_ALARM,
+                Notification.CATEGORY_CALL, Notification.CATEGORY_SERVICE,
+                Notification.CATEGORY_TRANSPORT, Notification.CATEGORY_NAVIGATION)) {
+            val wait = limits.rule(packageName).snoozeMillis(ZonedDateTime.now())
+            if (wait > 0 && runCatching { snoozeNotification(sbn.key, wait) }.isSuccess) return
+        }
         val userHandle = sbn.user.hashCode()
         val key = sbn.key
         val cacheKey = Pair(packageName, userHandle)

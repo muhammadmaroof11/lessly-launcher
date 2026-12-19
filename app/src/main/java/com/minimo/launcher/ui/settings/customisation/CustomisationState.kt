@@ -33,6 +33,8 @@ data class CustomisationState(
     val drawerAppsAlignmentVertical: HomeAppsAlignmentVertical? = null,
     val homeClockAlignment: HomeClockAlignment? = null,
     val showHomeClock: Boolean = false,
+    val batteryRing: Boolean = true,
+    val showQuickButtons: Boolean = true,
     val homeTimeTextSize: Int? = null,
     val homeDateTextSize: Int? = null,
     val homeTimeFont: String? = null,

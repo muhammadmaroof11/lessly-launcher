@@ -37,6 +37,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.minimo.launcher.R
+import com.minimo.launcher.focus.Limits
+import com.minimo.launcher.ui.entities.AppInfo
+import com.minimo.launcher.ui.home.components.AppLaunchConfirmationDialog
+import android.os.SystemClock
 import com.minimo.launcher.ui.components.ToggleAppItem
 import com.minimo.launcher.ui.home.components.SearchItem
 import com.minimo.launcher.ui.home.components.badgeRes
@@ -52,6 +56,21 @@ fun HiddenAppsScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var showInfoDialog by remember { mutableStateOf(false) }
+    var pending by remember { mutableStateOf<Pair<AppInfo, Long>?>(null) }
+    val limits = remember(context) { Limits(context) }
+    fun open(app: AppInfo) {
+        if (limits.denied(app)) return
+        if (app.isShortcut) {
+            context.startShortcut(app.packageName, app.targetId, app.userHandle)
+        } else if (!context.launchApp(app.packageName, app.targetId, app.userHandle)) {
+            viewModel.onAppLaunchFailed(app)
+        }
+    }
+    pending?.let { (app, deadline) ->
+        AppLaunchConfirmationDialog(app, deadline,
+            onLaunch = { pending = null; open(app) },
+            onDismiss = { pending = null })
+    }
 
     Scaffold(
         topBar = {
@@ -141,19 +160,11 @@ fun HiddenAppsScreen(
                         badgeRes = appInfo.profileType.badgeRes,
                         onToggleClick = { viewModel.onToggleHiddenAppClick(appInfo) },
                         onLongClick = {
-                            if (appInfo.isShortcut) {
-                                context.startShortcut(
-                                    appInfo.packageName,
-                                    appInfo.targetId,
-                                    appInfo.userHandle
-                                )
-                            } else {
-                                val launched = context.launchApp(
-                                    appInfo.packageName,
-                                    appInfo.targetId,
-                                    appInfo.userHandle
-                                )
-                                if (!launched) viewModel.onAppLaunchFailed(appInfo)
+                            if (appInfo.launchDelaySeconds <= 0) {
+                                open(appInfo)
+                            } else if (!limits.denied(appInfo)) {
+                                pending = appInfo to (SystemClock.elapsedRealtime() +
+                                    appInfo.launchDelaySeconds * 1000L)
                             }
                         }
                     )

@@ -3,6 +3,9 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
+    <!-- Optional. Requested only when a person chooses a direct-call button. -->
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
     <!-- For the weather widget: fetching the forecast, and the optional coarse location -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
@@ -56,7 +59,7 @@
         android:fullBackupContent="false"
         android:icon="@mipmap/ic_launcher"
         android:immersive="true"
-        android:label="@string/app_name"
+        android:label="@string/focus_launcher_name"
         android:localeConfig="@xml/locales_config"
         android:stateNotNeeded="true"
         android:supportsRtl="true"
@@ -103,6 +106,18 @@
                 <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
             </intent-filter>
         </receiver>
+
+        <service
+            android:name=".focus.FocusTimer"
+            android:label="@string/focus_timer_name"
+            android:exported="true"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice"
+                android:resource="@xml/focus_timer" />
+        </service>
 
         <service
             android:name=".utils.MinimoAccessibilityService"

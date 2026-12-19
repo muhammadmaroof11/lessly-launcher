@@ -67,6 +67,7 @@ fun SettingsScreen(
                 onClick = onFavouriteAppsClick
             )
             SettingsItem(name = stringResource(R.string.hidden_apps), onClick = onHiddenAppsClick)
+            com.minimo.launcher.focus.FocusSettings()
             if (showPrivateSpace) {
                 SettingsItem(
                     name = stringResource(R.string.private_space),

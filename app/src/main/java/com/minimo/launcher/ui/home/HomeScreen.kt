@@ -162,6 +162,7 @@ fun HomeScreen(
         ) { paddingValues ->
             if (state.initialLoaded) {
                 HomeBody(
+                    onAllApps = { viewModel.collapseAllFolders(); drawerState.open() },
                     paddingValues = paddingValues,
                     state = state,
                     viewModel = viewModel,

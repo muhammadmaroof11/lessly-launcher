@@ -20,6 +20,13 @@ captures/
 .cxx/
 *.apk
 *.aab
+*.p12
+*.keystore
+*.jks
+*.apk.idsig
+keystore.properties
+signing.properties
+password.txt
 output.json
 
 # IntelliJ

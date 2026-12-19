@@ -75,7 +75,7 @@ fun AppListBottomSheetDialog(
                 onClick = onToggleHideClick
             )
             AppBottomSheetText(
-                text = stringResource(R.string.launch_delay),
+                text = stringResource(R.string.focus_editor),
                 onClick = onLaunchDelayClick
             )
             if (isShortcut) {
