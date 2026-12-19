@@ -41,7 +41,7 @@ The debug APK is in `app/build/outputs/apk/foss/debug/`. A release build needs i
 
 ## Contributing
 
-Please include the Android version, expected behavior and steps to reproduce a bug. Use fictional phone numbers in examples and remove personal information from logs and screenshots. File Focus-specific issues in this repository.
+[Report a Minimo Focus bug](https://github.com/muhammadmaroof11/minimo-focus/issues/new). Include your Android version, the Minimo Focus version, steps to reproduce the problem, and what you expected and saw. Please use fictional phone numbers in examples and remove personal information from screenshots and logs.
 
 ## Credits
 
