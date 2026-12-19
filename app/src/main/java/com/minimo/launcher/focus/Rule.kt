@@ -11,7 +11,8 @@ data class Rule(
     val start: Int = 0,
     val end: Int = 0,
     val quiet: Boolean = false,
-    val block: Boolean = false
+    val block: Boolean = false,
+    val opens: Int = 0
 ) {
     val timed get() = daily > 0 || remind > 0 || block
 

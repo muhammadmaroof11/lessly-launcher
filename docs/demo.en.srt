@@ -4,8 +4,8 @@ You picked up your phone to make a call.
 How did you end up in a game?
 
 2
-00:00:04,080 --> 00:00:07,870
-Meet Minimo Focus.
+00:00:04,080 --> 00:00:07,774
+Meet Lessly Launcher.
 A simpler home screen for Android.
 
 3
@@ -34,5 +34,5 @@ you need just one tap away.
 
 8
 00:00:32,500 --> 00:00:37,442
-Get Minimo Focus on GitHub.
+Get Lessly Launcher on GitHub.
 Free and open source. No subscription.

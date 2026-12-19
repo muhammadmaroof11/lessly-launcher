@@ -37,6 +37,7 @@ fun LauncherListItem(
     context: Context,
     home: Boolean,
     iconCacheRevision: Int,
+    openCount: String? = null,
     onBeforeInteraction: () -> Unit = {},
     onDeleteShortcut: (AppInfo) -> Unit
 ) {
@@ -138,6 +139,7 @@ fun LauncherListItem(
             AppNameItem(
                 modifier = modifier.padding(horizontal = if (row.parentFolderId != null) 16.dp else 0.dp),
                 appName = app.name,
+                openCount = openCount,
                 isFavourite = app.isFavourite,
                 isHidden = app.isHidden,
                 isShortcut = app.isShortcut,

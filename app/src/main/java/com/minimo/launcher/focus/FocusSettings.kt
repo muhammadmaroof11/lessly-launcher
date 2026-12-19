@@ -90,6 +90,7 @@ private fun Picker(vm: FocusViewModel = hiltViewModel(), close: () -> Unit) {
                         val summary = buildList {
                             if (app.launchDelaySeconds > 0) add("${app.launchDelaySeconds}s delay")
                             if (rule.daily > 0) add("${limits.read(app.packageName).millis / 60000} / ${rule.daily} min")
+                            limits.budget(app.packageName)?.let { add("${it.label} opens") }
                             if (rule.remind > 0) add("Reminder")
                             if (rule.block) add("Scheduled")
                             if (rule.quiet) add("Quiet")
@@ -154,6 +155,7 @@ fun LimitEditor(app: AppInfo, onSave: (Int) -> Unit, onDismiss: () -> Unit) {
     val old = remember(pkg) { limits.rule(pkg) }
     fun Int.entry() = if (this == 0) "" else toString()
     var delay by rememberSaveable(app.id) { mutableStateOf(app.launchDelaySeconds.entry()) }
+    var opens by rememberSaveable(pkg) { mutableStateOf(old.opens.entry()) }
     var cap by rememberSaveable(pkg) { mutableStateOf(old.daily.entry()) }
     var remind by rememberSaveable(pkg) { mutableStateOf(old.remind.entry()) }
     var block by rememberSaveable(pkg) { mutableStateOf(old.block) }
@@ -170,7 +172,7 @@ fun LimitEditor(app: AppInfo, onSave: (Int) -> Unit, onDismiss: () -> Unit) {
     }
     val scheduled = block || quiet
     val rule = Rule(cap.toIntOrNull() ?: 0, remind.toIntOrNull() ?: 0,
-        if (scheduled) start else 0, if (scheduled) end else 0, quiet, block)
+        if (scheduled) start else 0, if (scheduled) end else 0, quiet, block, opens.toIntOrNull() ?: 0)
     val valid = rule.daily <= 1440 && rule.remind <= 1440 && (!scheduled || start != end)
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize()) {
@@ -180,15 +182,17 @@ fun LimitEditor(app: AppInfo, onSave: (Int) -> Unit, onDismiss: () -> Unit) {
                     Text(app.name, style = MaterialTheme.typography.headlineMedium)
                     Note("Leave a field blank or enter 0 to turn it off.")
                     Minutes("Launch delay in seconds", delay, 999) { delay = it }
-                    Note("Applies when you open this item from Minimo Focus.")
+                    Note("Applies when you open this item from Lessly Launcher.")
                     if (eligible) {
                         Minutes("Daily limit in minutes", cap, 1440) { cap = it }
                         val used = limits.read(pkg).millis / 1000
                         Note("Counted today  ·  ${used / 60} min ${used % 60} sec\nAt the limit you return Home. Time resets at local midnight.")
+                        Minutes("Maximum opens per day", opens, 999) { opens = it }
+                        Note("Counts launches through Lessly. Resets at midnight. An emergency open requires a reason of at least 21 characters.")
                         if (rule.timed) {
                             if (timer) Note("Focus timer is on") else {
                                 Text("Timer is off", color = MaterialTheme.colorScheme.error)
-                                Note("Enable Minimo Focus timer in Accessibility to count time and return Home. It checks which app is open without reading screen contents. Only selected totals are saved locally. Without it, daily time is not counted.")
+                                Note("Enable Lessly Focus timer in Accessibility to count time and return Home. It checks which app is open without reading screen contents. Only selected totals are saved locally. Without it, daily time is not counted.")
                                 OutlinedButton(onClick = { ctx.openAccess(Settings.ACTION_ACCESSIBILITY_SETTINGS) }) {
                                     Text("Open Accessibility")
                                 }

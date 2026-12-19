@@ -1,55 +1,20 @@
-Minimo ist ein kostenloser, quelloffener und minimalistischer Launcher, der dein Smartphone in einen ruhigen, ablenkungsfreien Startbildschirm verwandelt. Scrolle weniger, reduziere deine Bildschirmzeit und öffne nur die Apps, die du wirklich brauchst.
+Lessly Launcher bringt Ruhe auf deinen Android-Startbildschirm. Lege eine einfache Textliste mit deinen Lieblings-Apps an und wische zum Suchen nach oben. Die optionalen Schnellzugriffe öffnen Apps, rufen einen Kontakt an oder erstellen einen Kalendereintrag.
 
-Statt bunter Symbolreihen und endloser Benachrichtigungen bietet Minimo einen aufgeräumten, textbasierten Startbildschirm mit deinen Lieblings-Apps und eine schnelle App-Übersicht für alles andere. Minimo ist einfach einzurichten, schont den Akku und lässt sich umfassend anpassen.
+Eine Pause vor dem Start
+Halte ein Spiel oder eine andere App gedrückt und richte eine Startverzögerung ein. Nach dem Countdown kannst du die App öffnen oder den Vorgang abbrechen. Die Verzögerung gilt für Starts über Lessly. Andere Wege können sie umgehen.
 
-★ FÜR FOKUS UND DIGITALES WOHLBEFINDEN
-• Behalte nur wenige Favoriten auf dem Startbildschirm oder lasse ihn ganz leer
-• Blende ablenkende Apps in der App-Übersicht aus und finde sie auf Wunsch trotzdem über die Suche
-• Startverzögerung: Eine kurze Pause vor dem Öffnen ablenkender Apps lässt dich bewusst entscheiden, ob du sie wirklich brauchst
-• Tägliches Bildschirmzeit-Widget auf dem Startbildschirm, damit du deine Nutzung im Blick behältst
-• Optionaler Modus ohne Symbole für einen ruhigen, reizarmen Look
+Eigene Tageslimits
+Der optionale Lessly-Fokustimer zählt die Nutzungszeit über mehrere Sitzungen hinweg. Wenn das Limit erreicht ist, bringt er dich zum Startbildschirm zurück. Um Mitternacht beginnt die Zählung von vorn. Android kann die Messung unterbrechen. Die Limits sind deshalb für die freiwillige Nutzung gedacht.
 
-★ SCHNELLE APP-ÜBERSICHT UND SUCHE
-• Sofortige App-Suche mit den Modi „Enthält“ oder „Beginnt mit“
-• App automatisch öffnen, wenn sie der einzige Treffer ist, oder mit „Fertig“ den ersten Treffer starten
-• A-Z-Schnellnavigation durch alle Apps
-• Tastatur öffnet sich automatisch, mit einstellbarer Verzögerung
-• Suchleiste für die Einhandbedienung nach unten verschieben oder ganz ausblenden
-• Ordner, um Apps zu gruppieren
-• Apps umbenennen, Favoriten sortieren und App-Infos oder die Deinstallation direkt aus dem Launcher öffnen
+Tägliche App-Starts
+Lege fest, wie oft du eine App über Lessly öffnen kannst. Die Anzahl siehst du in der App-Liste. Für einen zusätzlichen Start gib einen Grund mit mindestens 21 Zeichen ein. Lessly speichert den Text nicht. Tageszeitlimits gelten weiterhin.
 
-★ GESTEN UND VERKNÜPFUNGEN
-• Nach links oder rechts wischen, um eine App deiner Wahl zu öffnen
-• Doppeltippen zum Sperren des Bildschirms
-• Zurück-Taste auf dem Startbildschirm öffnet die App-Übersicht
-• Langes Drücken auf eine freie Fläche öffnet die Einstellungen
-• Uhr, Datum, Akku oder Bildschirmzeit antippen, um eine App deiner Wahl zu öffnen
-• Verknüpfungen und Web-Verknüpfungen an den Launcher anheften
+Dein Startbildschirm
+Wähle dein Android-Hintergrundbild, ein Foto oder den animierten Aurora-Hintergrund. Blende Uhr, Akkuring und Schnellzugriffe nach Wunsch ein oder aus. Tippe für den Wecker auf die Uhrzeit und für den Kalender auf das Datum.
 
-★ GANZ NACH DEINEM STIL
-• Nur App-Namen anzeigen oder Symbole einblenden, mit Unterstützung für Icon-Packs
-• Eigene Schriftarten (.ttf) importieren und getrennte Schriftarten für Apps und Uhr wählen
-• Textgröße, Symbolgröße, Abstände sowie horizontale und vertikale Ausrichtung anpassen
-• Helles, dunkles, reines Schwarz (AMOLED), systemabhängiges und dynamisches Material-You-Design
-• Hintergrundbild nutzen, für bessere Lesbarkeit abdunkeln oder an die Designfarbe anpassen
-• Uhr im 12- oder 24-Stunden-Format, eigenes Datumsformat und Akkustand
-• Benachrichtigungspunkte für Apps auf dem Startbildschirm
-• Statusleiste und Navigationsleiste für eine Vollbildansicht ausblenden
-• Hoch- oder Querformat
+Berechtigungen
+Der optionale Timer erkennt die aktive App über die Android-Bedienungshilfen. Er liest keine Bildschirminhalte. Die Tageswerte bleiben auf dem Gerät. Für das Sperren per Doppeltipp gibt es einen separaten optionalen Bedienungshilfedienst. Direkte Anrufe benötigen die Telefonberechtigung. Der Benachrichtigungsfilter benötigt Zugriff auf Benachrichtigungen.
 
-★ UNTERSTÜTZUNG FÜR PRIVATE SPACE
-Apps im privaten Bereich von Android direkt in der App-Übersicht sperren, entsperren und öffnen.
-
-★ PRIVAT UND OPEN SOURCE
-• Keine Werbung, kein Tracking, keine Erfassung personenbezogener Daten
-• Funktioniert offline
-• Der Quellcode ist öffentlich, sodass jeder ihn prüfen oder dazu beitragen kann
-
-Minimo ist ideal, wenn du ein minimalistisches Smartphone, einen Startbildschirm im „Dumbphone“-Stil oder einfach einen aufgeräumteren Android-Launcher möchtest, der dir hilft, produktiv und präsent zu bleiben.
-
-Installiere Minimo, lege es als Standard-Launcher fest und mach dein Smartphone wieder zu einem Werkzeug statt zu einer Ablenkung.
-
-Berechtigungen: Die App verwendet die Berechtigung für Bedienungshilfen für die Funktion „Doppeltippen zum Sperren des Bildschirms“. Diese Funktion ist optional. Beim Aktivieren der Barrierefreiheit wird ein Systemhinweis zum Datenschutz angezeigt. Die App erhebt mithilfe der Barrierefreiheit keine personenbezogenen Daten.
-
-Quellcode:
-https://github.com/VaibhavLakhera/minimo-launcher
+Kostenlos und quelloffen. Kein Abo und keine Anmeldung erforderlich.
+Basierend auf Minimo von Vaibhav Lakhera und Mitwirkenden.
+https://github.com/muhammadmaroof11/lessly-launcher

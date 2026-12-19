@@ -29,10 +29,9 @@ import com.minimo.launcher.R
 import com.minimo.launcher.ui.settings.customisation.components.SettingsItem
 import com.minimo.launcher.ui.theme.Dimens
 import com.minimo.launcher.utils.isInstalledFromPlayStore
-import com.minimo.launcher.utils.openDiscordLink
 import com.minimo.launcher.utils.openGithubLink
 import com.minimo.launcher.utils.openPlayStorePage
-import com.minimo.launcher.utils.openRedditLink
+import com.minimo.launcher.utils.openUpstreamLink
 import com.minimo.launcher.utils.sendFeedback
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -127,18 +126,13 @@ fun AboutAppScreen(
             }
 
             AboutItem(
-                name = stringResource(R.string.reddit),
-                onClick = context::openRedditLink
-            )
-
-            AboutItem(
-                name = stringResource(R.string.discord),
-                onClick = context::openDiscordLink
-            )
-
-            AboutItem(
                 name = stringResource(R.string.github),
                 onClick = context::openGithubLink
+            )
+
+            AboutItem(
+                name = "Minimo · Vaibhav Lakhera & contributors (MIT)",
+                onClick = context::openUpstreamLink
             )
 
             Spacer(modifier = Modifier.height(32.dp))

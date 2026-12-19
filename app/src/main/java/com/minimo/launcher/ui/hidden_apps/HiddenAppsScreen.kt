@@ -58,17 +58,20 @@ fun HiddenAppsScreen(
     var showInfoDialog by remember { mutableStateOf(false) }
     var pending by remember { mutableStateOf<Pair<AppInfo, Long>?>(null) }
     val limits = remember(context) { Limits(context) }
-    fun open(app: AppInfo) {
-        if (limits.denied(app)) return
-        if (app.isShortcut) {
-            context.startShortcut(app.packageName, app.targetId, app.userHandle)
-        } else if (!context.launchApp(app.packageName, app.targetId, app.userHandle)) {
-            viewModel.onAppLaunchFailed(app)
+    fun open(app: AppInfo, reason: String? = null) {
+        limits.dispatch(app, reason) {
+            if (app.isShortcut) {
+                context.startShortcut(app.packageName, app.targetId, app.userHandle)
+            } else {
+                context.launchApp(app.packageName, app.targetId, app.userHandle).also {
+                    if (!it) viewModel.onAppLaunchFailed(app)
+                }
+            }
         }
     }
     pending?.let { (app, deadline) ->
         AppLaunchConfirmationDialog(app, deadline,
-            onLaunch = { pending = null; open(app) },
+            onLaunch = { reason -> if (pending != null) { pending = null; open(app, reason) } },
             onDismiss = { pending = null })
     }
 
@@ -160,7 +163,7 @@ fun HiddenAppsScreen(
                         badgeRes = appInfo.profileType.badgeRes,
                         onToggleClick = { viewModel.onToggleHiddenAppClick(appInfo) },
                         onLongClick = {
-                            if (appInfo.launchDelaySeconds <= 0) {
+                            if (appInfo.launchDelaySeconds <= 0 && !limits.atOpenLimit(appInfo)) {
                                 open(appInfo)
                             } else if (!limits.denied(appInfo)) {
                                 pending = appInfo to (SystemClock.elapsedRealtime() +

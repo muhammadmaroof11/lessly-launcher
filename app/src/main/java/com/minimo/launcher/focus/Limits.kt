@@ -17,13 +17,53 @@ class Limits(val context: Context) {
     fun rule(pkg: String) = Rule(
         prefs.getInt("$pkg.daily", 0), prefs.getInt("$pkg.remind", 0),
         prefs.getInt("$pkg.start", 0), prefs.getInt("$pkg.end", 0),
-        prefs.getBoolean("$pkg.quiet", false), prefs.getBoolean("$pkg.block", false)
+        prefs.getBoolean("$pkg.quiet", false), prefs.getBoolean("$pkg.block", false),
+        prefs.getInt("$pkg.opens", 0)
     )
 
     fun save(pkg: String, rule: Rule) {
         prefs.edit().putInt("$pkg.daily", rule.daily).putInt("$pkg.remind", rule.remind)
             .putInt("$pkg.start", rule.start).putInt("$pkg.end", rule.end)
-            .putBoolean("$pkg.quiet", rule.quiet).putBoolean("$pkg.block", rule.block).apply()
+            .putBoolean("$pkg.quiet", rule.quiet).putBoolean("$pkg.block", rule.block)
+            .putInt("$pkg.opens", rule.opens).apply()
+    }
+
+    fun budget(app: AppInfo): OpenBudget? {
+        if (app.userHandle != Process.myUserHandle().hashCode()) return null
+        return budget(app.packageName)
+    }
+
+    fun budget(pkg: String, day: Long = LocalDate.now().toEpochDay()): OpenBudget? {
+        val cap = prefs.getInt("$pkg.opens", 0)
+        if (cap <= 0) return null
+        val count = if (prefs.getLong("$pkg.openDay", -1) == day)
+            prefs.getInt("$pkg.openCount", 0) else 0
+        return OpenBudget(count, cap)
+    }
+
+    fun atOpenLimit(app: AppInfo) =
+        budget(app)?.full == true && app.packageName !in protectedPackages()
+
+    // All launcher dispatches run serially on the main thread. Check again at
+    // confirmation, since a countdown can cross midnight or another launch.
+    @androidx.annotation.MainThread
+    fun dispatch(app: AppInfo, reason: String?, launch: () -> Boolean): Boolean {
+        if (denied(app)) return false
+        if (app.userHandle != Process.myUserHandle().hashCode()) return launch()
+        return dispatchPersonal(app.packageName, reason, launch = launch)
+    }
+
+    internal fun dispatchPersonal(
+        pkg: String, reason: String?, day: Long = LocalDate.now().toEpochDay(),
+        launch: () -> Boolean
+    ): Boolean {
+        val current = budget(pkg, day) ?: return launch()
+        if (pkg in protectedPackages()) return launch()
+        if (current.full && !validReason(reason)) return false
+        if (!launch()) return false
+        prefs.edit().putLong("$pkg.openDay", day)
+            .putInt("$pkg.openCount", current.count + 1).apply()
+        return true
     }
 
     fun read(pkg: String, day: Long = LocalDate.now().toEpochDay()): Usage =

@@ -697,21 +697,23 @@ class HomeViewModel @Inject constructor(
         if (app == null) startHomeAction(intent) else requestLaunch(app, intent)
     }
 
-    private fun startHomeAction(intent: Intent) {
+    private fun startHomeAction(intent: Intent): Boolean {
         fun start(action: Intent) = runCatching {
             applicationContext.startActivity(action.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }.isSuccess
-        if (start(intent)) return
-        if (intent.action == Intent.ACTION_CALL && start(Intent(Intent.ACTION_DIAL, intent.data))) return
+        if (start(intent)) return true
+        if (intent.action == Intent.ACTION_CALL && start(Intent(Intent.ACTION_DIAL, intent.data))) return true
         if (intent.data?.authority == android.provider.CalendarContract.AUTHORITY &&
             intent.action == Intent.ACTION_VIEW &&
-            start(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_CALENDAR))) return
+            start(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_CALENDAR))) return true
         Toast.makeText(applicationContext, R.string.quick_unavailable, Toast.LENGTH_SHORT).show()
+        return false
     }
 
     private fun requestLaunch(app: AppInfo, action: Intent?) {
-        if (com.minimo.launcher.focus.Limits(applicationContext).denied(app)) return
-        if (app.launchDelaySeconds > 0) {
+        val limits = com.minimo.launcher.focus.Limits(applicationContext)
+        if (app.launchDelaySeconds > 0 || limits.atOpenLimit(app)) {
+            if (limits.denied(app)) return
             _state.update {
                 it.copy(
                     launchConfirmDialog = PendingAppLaunch(
@@ -723,7 +725,9 @@ class HomeViewModel @Inject constructor(
                 )
             }
         } else {
-            if (action == null) launchApp(app) else startHomeAction(action)
+            limits.dispatch(app, null) {
+                if (action == null) launchApp(app) else startHomeAction(action)
+            }
         }
     }
 
@@ -743,12 +747,14 @@ class HomeViewModel @Inject constructor(
         return true
     }
 
-    fun onConfirmAppLaunch() {
+    fun onConfirmAppLaunch(reason: String?) {
         val pending = _state.value.launchConfirmDialog ?: return
+        if (SystemClock.elapsedRealtime() < pending.deadlineElapsedRealtimeMillis) return
         val app = pending.app
         onDismissAppLaunch()
-        if (com.minimo.launcher.focus.Limits(applicationContext).denied(app)) return
-        if (pending.action == null) launchApp(app) else startHomeAction(pending.action)
+        com.minimo.launcher.focus.Limits(applicationContext).dispatch(app, reason) {
+            if (pending.action == null) launchApp(app) else startHomeAction(pending.action)
+        }
     }
 
     fun onDismissAppLaunch() {
@@ -757,11 +763,11 @@ class HomeViewModel @Inject constructor(
         }
     }
 
-    private fun launchApp(app: AppInfo) {
+    private fun launchApp(app: AppInfo): Boolean {
         // Returning from the app should show the launcher with its folders closed.
         collapseAllFolders()
         _appLaunchEvent.tryEmit(Unit)
-        when (app.itemType) {
+        return when (app.itemType) {
             AppItemType.APP -> {
                 val launched = applicationContext.launchApp(
                     app.packageName,
@@ -769,6 +775,7 @@ class HomeViewModel @Inject constructor(
                     app.userHandle
                 )
                 if (!launched) onAppLaunchFailed(app)
+                launched
             }
 
             AppItemType.SHORTCUT -> applicationContext.startShortcut(

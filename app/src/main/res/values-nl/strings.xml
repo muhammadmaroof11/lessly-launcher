@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Minimo Launcher</string>
+    <string name="app_name">Lessly Launcher</string>
     <string name="app_tagline">Startscherm zonder afleiding</string>
 
     <string name="btn_continue">Doorgaan</string>
@@ -15,7 +15,7 @@
     <string name="customisation">Personalisatie</string>
     <string name="set_default_launcher">Standaardlauncher instellen</string>
     <string name="settings">Instellingen</string>
-    <string name="choose_minimo_as_your_default_launcher">Kies Minimo als je standaardlauncher</string>
+    <string name="choose_minimo_as_your_default_launcher">Kies Lessly als je standaardlauncher</string>
     <string name="skip">Overslaan</string>
 
     <string name="left">Links</string>
@@ -82,7 +82,7 @@
     <string name="enable_device_admin_first">Schakel eerst apparaatbeheer in!</string>
     <string name="you_need_to_enable_admin_access_to_lock_the_screen">Je moet beheerderstoegang inschakelen om het scherm te vergrendelen</string>
     <string name="accessibility_service_description">Toegankelijkheidsrechten zijn nodig om het scherm uit te zetten door te dubbeltikken</string>
-    <string name="enable_accessibility_permission_for_minimo">Schakel toegankelijkheidsrechten in voor Minimo</string>
+    <string name="enable_accessibility_permission_for_minimo">Schakel toegankelijkheidsrechten in voor Lessly</string>
     <string name="admin_enabled">Beheerder ingeschakeld</string>
     <string name="admin_disabled">Beheerder uitgeschakeld</string>
     <string name="dismiss">Sluiten</string>
@@ -126,9 +126,9 @@
     <string name="get_started">Aan de slag</string>
     <string name="reorder_favourites">Favorieten herschikken</string>
     <string name="hide_app_drawer_search">Zoekbalk app-lade verbergen</string>
-    <string name="hide_app_drawer_search_description">Als de zoekbalk van de app-lade verborgen is, wordt Minimo-instellingen getoond in de lijst van de app-lade</string>
-    <string name="minimo_settings">Minimo-instellingen</string>
-    <string name="minimo_settings_position">Positie Minimo-instellingen</string>
+    <string name="hide_app_drawer_search_description">Als de zoekbalk van de app-lade verborgen is, wordt Lessly-instellingen getoond in de lijst van de app-lade</string>
+    <string name="minimo_settings">Lessly-instellingen</string>
+    <string name="minimo_settings_position">Positie Lessly-instellingen</string>
     <string name="auto">Automatisch</string>
     <string name="show_screen_time">Schermtijd tonen</string>
     <string name="show_screen_time_description">Widget met dagelijkse schermtijd tonen op het startscherm</string>
@@ -175,19 +175,19 @@
     <string name="compact_app_touch_area_description">Het aanraakgebied van elke app beperken tot de zichtbare inhoud.</string>
     <string name="done_opens_first_app">Klaar opent eerste app</string>
     <string name="done_opens_first_app_description">Druk op Klaar op het toetsenbord om het eerste zoekresultaat te openen.</string>
-    <string name="become_a_supporter">Word supporter</string>
+    <string name="become_a_supporter">Steun Minimo</string>
     <string name="supporter_title">Supporter</string>
     <string name="supporter_description">Deze app is volledig gratis en open source, en dat blijft zo. Als je de app goed vindt en de ontwikkeling wilt steunen, kun je een van de onderstaande opties kiezen.</string>
     <string name="one_time_support">Eenmalige steun</string>
     <string name="thank_you">Bedankt!</string>
-    <string name="thank_you_support_message">Bedankt voor je steun aan Minimo Launcher</string>
+    <string name="thank_you_support_message">Bedankt voor je steun aan Minimo</string>
     <string name="loading">Laden…</string>
     <string name="support_via_review">Je kunt ook steunen door een review achter te laten in de Play Store.</string>
     <string name="open_play_store">Play Store openen</string>
     <string name="send_feedback">Feedback sturen</string>
     <string name="rate_application">App beoordelen</string>
     <string name="about_app">Over de app</string>
-    <string name="about_app_description">Minimo is een volledig gratis en open-source launcher. Ontworpen voor wie een opgeruimd startscherm wil, met een strakke, minimalistische interface zonder afleiding.</string>
+    <string name="about_app_description">Lessly is een volledig gratis en open-source launcher. Ontworpen voor wie een opgeruimd startscherm wil, met een strakke, minimalistische interface zonder afleiding.</string>
     <string name="version">Versie</string>
     <string name="links">Links</string>
 
@@ -205,7 +205,7 @@
 
     <!-- Current release notes. Update for each release, or leave blank to skip the dialog. -->
     <string name="whats_new_title">Wat is er nieuw</string>
-    <string name="whats_new_description">• Weerwidget voor het startscherm toegevoegd.\n• Detailweergave voor schermtijd toegevoegd. Stel \"Schermtijd-app\" in op \"Minimo\" om deze te openen.\n• De app-lade heeft nu eigen instellingen voor app-grootte, afstand en icoongrootte.\n• Soepeler vegen tussen startscherm en app-lade.\n• \"Positie Minimo-instellingen\" heeft nu de optie \"Verborgen\", beschikbaar als \"Zoekbalk app-lade verbergen\" aan staat.\n• Optie \"Terug opent app-lade\" verwijderd.\n• Afrikaanse, Nederlandse en Arabische vertaling toegevoegd.\n• Word lid van de Reddit-community op /r/MinimoLauncher</string>
+    <string name="whats_new_description">Minimo Focus heet nu Lessly Launcher. Je instellingen blijven behouden.</string>
     <string name="time_size">Tijdgrootte</string>
     <string name="date_battery_size">Grootte datum &amp; batterij</string>
     <string name="time_font">Lettertype tijd</string>
@@ -265,7 +265,7 @@
     <string name="fahrenheit">Fahrenheit (°F)</string>
     <string name="refresh_interval">Vernieuwingsinterval</string>
     <string name="location_access">Locatietoegang</string>
-    <string name="location_access_description">Locatietoegang staat uit voor Minimo. Sta dit toe in de app-instellingen om je huidige locatie te gebruiken voor het weer.</string>
+    <string name="location_access_description">Locatietoegang staat uit voor Lessly. Sta dit toe in de app-instellingen om je huidige locatie te gebruiken voor het weer.</string>
     <string name="weather_feels_like">Voelt als</string>
     <string name="weather_high_low">Max. / min.</string>
     <string name="weather_humidity">Luchtvochtigheid</string>

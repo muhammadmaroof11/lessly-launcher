@@ -1,56 +1,20 @@
-Minimo is a free, open-source minimalist launcher that turns your phone into a calm, distraction-free home screen. Spend less time scrolling, cut down screen time, and open only the apps you actually need.
+Lessly Launcher gives you a quieter Android home screen. Put your favorite apps on a simple text list, swipe up to search, and leave quick buttons off or use them to call a favorite contact, launch an app or add a calendar event.
 
-Instead of rows of colorful icons and endless notifications, Minimo gives you a clean, text-based home screen with your favorite apps and a fast app drawer for everything else. It is simple to set up, light on battery, and fully customizable.
+Choose when to pause
+Long-press a game or another app and choose Delay and limits. Set a short countdown before the app opens from Lessly. When it ends, launch the app or dismiss the prompt. Other ways of opening an app can bypass this delay.
 
-★ BUILT FOR FOCUS AND DIGITAL WELLBEING
-• Keep only a few favorite apps on the home screen, or none at all
-• Hide distracting apps from the app drawer, with the option to still find them in search
-• Launch Delay: add a short pause before a distracting app opens, so you can decide if you really need it
-• Daily screen time widget on the home screen to stay aware of your phone usage
-• Optional icon-free mode for a quiet, low-stimulation look
+Set your own daily limit
+The optional Lessly Focus timer adds up time across sessions. When the limit is reached, it returns you to Home. Your daily allowance resets at midnight. Android may interrupt timing, so these limits are intended for voluntary use.
 
-★ FAST APP DRAWER AND SEARCH
-• Instant app search with "contains" or "starts with" matching
-• Auto-open the app when it is the only search result, or press Done to open the first result
-• A-Z fast scroller to jump through your apps
-• Keyboard opens automatically, with an adjustable delay
-• Move the search bar to the bottom for one-handed use, or hide it completely
-• Folders to group apps together
-• Rename apps, reorder favorites, and open app info or uninstall right from the launcher
+Limit daily opens
+Choose how many times to open an app through Lessly. See the count in All Apps. For an extra launch, type a reason of at least 21 characters. Lessly discards the text. Daily time limits still apply.
 
-★ GESTURES AND SHORTCUTS
-• Swipe left or right on the home screen to open any app you choose
-• Double tap to lock the screen
-• Press Back on the home screen to open the app drawer
-• Long-press empty space to open settings
-• Tap the clock, date, battery, or screen time widget to open the app of your choice
-• Pin shortcuts and web shortcuts to the launcher
+Make Home yours
+Use your Android wallpaper, a photo or the animated Aurora background. Show or hide the clock, battery ring and quick buttons. Tap the time for alarms or the date for your calendar.
 
-★ MAKE IT YOURS
-• Show app names only, or add icons with support for icon packs
-• Import your own fonts (.ttf) and choose separate fonts for apps and the clock
-• Adjust text size, icon size, spacing, and horizontal and vertical alignment
-• Light, dark, pure black (AMOLED), system, and Material You dynamic color themes
-• Use your wallpaper, dim it for readability, or set it to match your theme
-• Clock with 12-hour or 24-hour time, custom date format, and battery level
-• Notification dots on home screen apps
-• Hide the status bar and navigation bar for a full-screen look
-• Portrait or landscape layout
+Permissions
+The optional Focus timer uses Android Accessibility to identify the foreground app. It does not read screen contents. Daily totals stay on your phone. Double-tap to lock uses a separate optional accessibility service. Direct calls require Phone permission. Notification filtering requires notification access.
 
-★ PRIVATE SPACE SUPPORT
-Lock, unlock, and open apps from Android Private Space directly in the app drawer.
-
-★ PRIVATE AND OPEN SOURCE
-• No ads, no tracking, no personal data collection
-• Works offline
-• Source code is public, so anyone can review it or contribute
-
-Minimo is a great fit if you want a minimal phone, a "dumbphone" style home screen, or simply a cleaner Android launcher that helps you stay productive and present.
-
-Install Minimo, set it as your default launcher, and make your phone a tool again, not a distraction.
-
-Permissions:
-The app uses the Accessibility permission for the feature of "Double tap to lock" the screen. It is a completely optional feature. While enabling the accessibility, a system warning regarding the privacy is shown. No personal data is being collected by the app using accessibility.
-
-Source Code:
-https://github.com/VaibhavLakhera/minimo-launcher
+Free and open source. No subscription or sign-in required.
+Based on Minimo by Vaibhav Lakhera and contributors.
+https://github.com/muhammadmaroof11/lessly-launcher

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Minimo Launcher</string>
+    <string name="app_name">Lessly Launcher</string>
     <string name="app_tagline">Schermata home senza distrazioni</string>
 
     <string name="btn_continue">Continua</string>
@@ -17,7 +17,7 @@
     <string name="send_feedback">Invia feedback</string>
     <string name="rate_application">Valuta l\'applicazione</string>
     <string name="settings">Impostazioni</string>
-    <string name="choose_minimo_as_your_default_launcher">Scegli Minimo come launcher predefinito</string>
+    <string name="choose_minimo_as_your_default_launcher">Scegli Lessly come launcher predefinito</string>
     <string name="skip">Salta</string>
 
     <string name="left">Sinistra</string>
@@ -84,7 +84,7 @@
     <string name="enable_device_admin_first">Abilita prima l\'amministratore del dispositivo!</string>
     <string name="you_need_to_enable_admin_access_to_lock_the_screen">Devi abilitare l\'accesso amministratore per bloccare lo schermo</string>
     <string name="accessibility_service_description">Il permesso di accessibilità è necessario per il doppio tocco per spegnere lo schermo</string>
-    <string name="enable_accessibility_permission_for_minimo">Abilita il permesso di accessibilità per Minimo</string>
+    <string name="enable_accessibility_permission_for_minimo">Abilita il permesso di accessibilità per Lessly</string>
     <string name="admin_enabled">Amministratore abilitato</string>
     <string name="admin_disabled">Amministratore disabilitato</string>
     <string name="dismiss">Ignora</string>
@@ -128,9 +128,9 @@
     <string name="get_started">Inizia</string>
     <string name="reorder_favourites">Riordina preferiti</string>
     <string name="hide_app_drawer_search">Nascondi ricerca nel drawer</string>
-    <string name="hide_app_drawer_search_description">Quando la ricerca nel drawer è nascosta, le Impostazioni di Minimo vengono mostrate nell\'elenco del drawer</string>
-    <string name="minimo_settings">Impostazioni Minimo</string>
-    <string name="minimo_settings_position">Posizione Impostazioni Minimo</string>
+    <string name="hide_app_drawer_search_description">Quando la ricerca nel drawer è nascosta, le Impostazioni di Lessly vengono mostrate nell\'elenco del drawer</string>
+    <string name="minimo_settings">Impostazioni Lessly</string>
+    <string name="minimo_settings_position">Posizione Impostazioni Lessly</string>
     <string name="auto">Automatico</string>
     <string name="show_screen_time">Mostra tempo di utilizzo</string>
     <string name="show_screen_time_description">Mostra il widget del tempo di utilizzo giornaliero nella schermata home</string>
@@ -177,17 +177,17 @@
     <string name="compact_app_touch_area_description">Limita l\'area di tocco di ogni app al contenuto visibile.</string>
     <string name="done_opens_first_app">Fine apre la prima app</string>
     <string name="done_opens_first_app_description">Premi Fine sulla tastiera per aprire il primo risultato di ricerca.</string>
-    <string name="become_a_supporter">Diventa un sostenitore</string>
+    <string name="become_a_supporter">Sostieni Minimo</string>
     <string name="supporter_title">Sostenitore</string>
     <string name="supporter_description">Questa app è completamente gratuita e open source, e rimarrà tale. Se ti piace l\'app e vuoi supportare lo sviluppo, puoi scegliere una delle opzioni seguenti.</string>
     <string name="one_time_support">Supporto una tantum</string>
     <string name="thank_you">Grazie!</string>
-    <string name="thank_you_support_message">Grazie per aver supportato Minimo Launcher</string>
+    <string name="thank_you_support_message">Grazie per aver supportato Minimo</string>
     <string name="loading">Caricamento…</string>
     <string name="support_via_review">Puoi anche supportarci lasciando una recensione sul Play Store.</string>
     <string name="open_play_store">Apri il Play Store</string>
     <string name="about_app">Informazioni sull\'app</string>
-    <string name="about_app_description">Minimo è un launcher completamente gratuito e open source. Progettato per coloro che desiderano riordinare la schermata iniziale, offre un\'interfaccia pulita e minimalista senza distrazioni.</string>
+    <string name="about_app_description">Lessly è un launcher completamente gratuito e open source. Progettato per coloro che desiderano riordinare la schermata iniziale, offre un\'interfaccia pulita e minimalista senza distrazioni.</string>
     <string name="version">Versione</string>
     <string name="links">Link</string>
 
@@ -205,7 +205,7 @@
 
     <!-- Current release notes. Update for each release, or leave blank to skip the dialog. -->
     <string name="whats_new_title">Novità</string>
-    <string name="whats_new_description">• Aggiunto il widget meteo per la schermata Home.\n• Aggiunta la vista dettagliata del tempo di utilizzo. Per aprirla, imposta «App tempo di utilizzo» su «Minimo».\n• Il drawer ora ha impostazioni proprie per dimensione app, spaziatura e dimensione icone.\n• Scorrimento più fluido tra la schermata Home e il drawer.\n• «Posizione Impostazioni Minimo» ora include l\'opzione «Nascosto», disponibile quando «Nascondi ricerca nel drawer» è attivo.\n• Rimossa l\'opzione «Indietro apre il drawer».\n• Aggiunte le traduzioni in afrikaans, olandese e arabo.\n• Unisciti alla community di Reddit su /r/MinimoLauncher</string>
+    <string name="whats_new_description">Minimo Focus ora si chiama Lessly Launcher. Le tue impostazioni restano invariate.</string>
     <string name="time_size">Dimensione ora</string>
     <string name="date_battery_size">Dimensione data e batteria</string>
     <string name="time_font">Carattere ora</string>
@@ -265,7 +265,7 @@
     <string name="fahrenheit">Fahrenheit (°F)</string>
     <string name="refresh_interval">Intervallo di aggiornamento</string>
     <string name="location_access">Accesso alla posizione</string>
-    <string name="location_access_description">L’accesso alla posizione è disattivato per Minimo. Per usare la tua posizione attuale per il meteo, consentilo nelle impostazioni dell’app.</string>
+    <string name="location_access_description">L’accesso alla posizione è disattivato per Lessly. Per usare la tua posizione attuale per il meteo, consentilo nelle impostazioni dell’app.</string>
     <string name="weather_feels_like">Percepita</string>
     <string name="weather_high_low">Max / Min</string>
     <string name="weather_humidity">Umidità</string>

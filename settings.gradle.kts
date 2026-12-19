@@ -13,6 +13,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Minimo"
+rootProject.name = "Lessly Launcher"
 include(":app")
  

@@ -222,6 +222,7 @@ fun AppDrawerScreen(
         useDarkNavigationBarIcons = useDarkIconsOnSurface
     )
     val context = LocalContext.current
+    val openBudgets = com.minimo.launcher.focus.rememberOpenBudgets(context)
     // One instance for every row, so rows can skip when only other state changed.
     val hideKeyboardBeforeInteraction: () -> Unit = remember(keyboard) {
         { keyboard.hideThenClearFocus() }
@@ -315,6 +316,9 @@ fun AppDrawerScreen(
                                 viewModel = viewModel,
                                 context = context,
                                 home = false,
+                                openCount = if (row is LauncherRow.App &&
+                                    row.app.userHandle == android.os.Process.myUserHandle().hashCode()
+                                ) openBudgets[row.app.packageName] else null,
                                 iconCacheRevision = iconCacheRevision,
                                 onBeforeInteraction = hideKeyboardBeforeInteraction,
                                 onDeleteShortcut = { shortcutToDelete = it }

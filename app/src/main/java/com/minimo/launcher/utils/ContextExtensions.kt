@@ -164,6 +164,10 @@ fun Context.openRedditLink() {
 }
 
 fun Context.openGithubLink() {
+    openUrl("https://github.com/muhammadmaroof11/lessly-launcher")
+}
+
+fun Context.openUpstreamLink() {
     openUrl("https://github.com/VaibhavLakhera/minimo-launcher")
 }
 
@@ -183,23 +187,7 @@ private fun Context.openUrl(url: String) {
 }
 
 fun Context.sendFeedback() {
-    try {
-        val recipient = "vaibhav.lakhera.dev@gmail.com"
-        val subject = "Minimo Launcher Feedback"
-        val emailIntent = Intent(Intent.ACTION_SENDTO).apply {
-            data = "mailto:".toUri()
-            putExtra(Intent.EXTRA_EMAIL, arrayOf(recipient))
-            putExtra(Intent.EXTRA_SUBJECT, subject)
-        }
-
-        if (emailIntent.resolveActivity(packageManager) != null) {
-            startActivity(emailIntent)
-        } else {
-            Timber.e("No email app found to handle the intent.")
-        }
-    } catch (e: Exception) {
-        Timber.e("Error sending email: ${e.message}")
-    }
+    openUrl("https://github.com/muhammadmaroof11/lessly-launcher/issues/new")
 }
 
 fun Context.lockScreen() {

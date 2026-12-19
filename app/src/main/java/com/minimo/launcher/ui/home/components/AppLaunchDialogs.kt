@@ -1,6 +1,16 @@
 package com.minimo.launcher.ui.home.components
 
 import android.os.SystemClock
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.platform.LocalContext
+import com.minimo.launcher.focus.Limits
+import com.minimo.launcher.focus.MIN_REASON
+import com.minimo.launcher.focus.reasonLength
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
@@ -41,7 +51,7 @@ fun LaunchDelayDialog(
 fun AppLaunchConfirmationDialog(
     app: AppInfo,
     deadlineElapsedRealtimeMillis: Long,
-    onLaunch: () -> Unit,
+    onLaunch: (String?) -> Unit,
     onDismiss: () -> Unit
 ) {
     val totalMillis = app.launchDelaySeconds.coerceAtLeast(0).toLong() * 1_000L
@@ -66,6 +76,48 @@ fun AppLaunchConfirmationDialog(
         (1f - remainingMillis.toFloat() / totalMillis).coerceIn(0f, 1f)
     }
 
+    val context = LocalContext.current
+    val exhausted = remember(app.id, deadlineElapsedRealtimeMillis) {
+        val limits = Limits(context)
+        limits.budget(app)?.takeIf { limits.atOpenLimit(app) }
+    }
+    if (exhausted != null) {
+        // Intentionally not saveable. Never persist, log, or pass the reason to the target.
+        var expanded by remember(app.id, deadlineElapsedRealtimeMillis) { mutableStateOf(false) }
+        var reason by remember(app.id, deadlineElapsedRealtimeMillis) { mutableStateOf("") }
+        val length = reasonLength(reason)
+        AppDialog(onDismiss = onDismiss) {
+            Text("Daily opens used", style = MaterialTheme.typography.headlineSmall)
+            Spacer(Modifier.height(12.dp))
+            Text("${app.name} · ${exhausted.label} opens today. Resets at midnight.")
+            Spacer(Modifier.height(16.dp))
+            if (!expanded) {
+                AppButton(modifier = Modifier.fillMaxWidth(), onClick = onDismiss, text = "Go back")
+                TextButton(onClick = { expanded = true }) { Text("Need access?") }
+            } else {
+                Text("Emergency open", style = MaterialTheme.typography.titleMedium)
+                Text("One extra launch. Your reason stays private and is discarded.")
+                Spacer(Modifier.height(12.dp))
+                OutlinedTextField(
+                    value = reason,
+                    onValueChange = { reason = it },
+                    label = { Text("Why do you need access?") },
+                    supportingText = { Text("$length characters · at least $MIN_REASON") },
+                    minLines = 2, maxLines = 4,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(Modifier.height(12.dp))
+                AppButton(
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = length >= MIN_REASON && remainingMillis == 0L,
+                    text = if (remainingSeconds > 0) "Wait ${remainingSeconds}s" else "Open once",
+                    onClick = { onLaunch(reason) }
+                )
+                TextButton(onClick = onDismiss) { Text("Cancel") }
+            }
+        }
+        return
+    }
     AppDialog(onDismiss = onDismiss) {
         Text(
             text = app.name,
@@ -93,7 +145,7 @@ fun AppLaunchConfirmationDialog(
         Spacer(modifier = Modifier.height(24.dp))
         AppButton(
             modifier = Modifier.fillMaxWidth(),
-            onClick = onLaunch,
+            onClick = { onLaunch(null) },
             text = stringResource(R.string.launch),
             enabled = remainingMillis == 0L
         )
@@ -119,7 +171,7 @@ private fun AppDialog(
             tonalElevation = 6.dp
         ) {
             Column(
-                modifier = Modifier.padding(24.dp),
+                modifier = Modifier.imePadding().verticalScroll(rememberScrollState()).padding(24.dp),
                 content = content
             )
         }

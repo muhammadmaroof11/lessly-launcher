@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Minimo Launcher</string>
+    <string name="app_name">Lessly Launcher</string>
     <string name="app_tagline">Главный экран без отвлекающих факторов</string>
 
     <string name="btn_continue">Продолжить</string>
@@ -15,7 +15,7 @@
     <string name="customisation">Настройка внешнего вида</string>
     <string name="set_default_launcher">Сделать лаунчером по умолчанию</string>
     <string name="settings">Настройки</string>
-    <string name="choose_minimo_as_your_default_launcher">Выберите Minimo лаунчером по умолчанию</string>
+    <string name="choose_minimo_as_your_default_launcher">Выберите Lessly лаунчером по умолчанию</string>
     <string name="skip">Пропустить</string>
 
     <string name="left">Слева</string>
@@ -84,7 +84,7 @@
     <string name="enable_device_admin_first">Сначала включите администратора устройства!</string>
     <string name="you_need_to_enable_admin_access_to_lock_the_screen">Чтобы блокировать экран, нужно предоставить права администратора</string>
     <string name="accessibility_service_description">Разрешение специальных возможностей нужно, чтобы выключать экран двойным касанием</string>
-    <string name="enable_accessibility_permission_for_minimo">Включите специальные возможности для Minimo</string>
+    <string name="enable_accessibility_permission_for_minimo">Включите специальные возможности для Lessly</string>
     <string name="admin_enabled">Администратор включён</string>
     <string name="admin_disabled">Администратор отключён</string>
     <string name="dismiss">Закрыть</string>
@@ -128,9 +128,9 @@
     <string name="get_started">Начать</string>
     <string name="reorder_favourites">Изменить порядок избранного</string>
     <string name="hide_app_drawer_search">Скрыть поиск в меню приложений</string>
-    <string name="hide_app_drawer_search_description">Когда поиск в меню приложений скрыт, пункт «Настройки Minimo» отображается в списке приложений</string>
-    <string name="minimo_settings">Настройки Minimo</string>
-    <string name="minimo_settings_position">Положение настроек Minimo</string>
+    <string name="hide_app_drawer_search_description">Когда поиск в меню приложений скрыт, пункт «Настройки Lessly» отображается в списке приложений</string>
+    <string name="minimo_settings">Настройки Lessly</string>
+    <string name="minimo_settings_position">Положение настроек Lessly</string>
     <string name="auto">Авто</string>
     <string name="show_screen_time">Показывать экранное время</string>
     <string name="show_screen_time_description">Показывать на главном экране виджет экранного времени за день</string>
@@ -177,19 +177,19 @@
     <string name="compact_app_touch_area_description">Ограничить область касания каждого приложения его видимым содержимым.</string>
     <string name="done_opens_first_app">«Готово» открывает первое приложение</string>
     <string name="done_opens_first_app_description">Нажмите «Готово» на клавиатуре, чтобы открыть первый результат поиска.</string>
-    <string name="become_a_supporter">Поддержать проект</string>
+    <string name="become_a_supporter">Поддержать Minimo</string>
     <string name="supporter_title">Поддержка</string>
     <string name="supporter_description">Это приложение полностью бесплатное, с открытым исходным кодом, и останется таким. Если оно вам нравится и вы хотите поддержать разработку, выберите один из вариантов ниже.</string>
     <string name="one_time_support">Разовая поддержка</string>
     <string name="thank_you">Спасибо!</string>
-    <string name="thank_you_support_message">Спасибо за поддержку Minimo Launcher</string>
+    <string name="thank_you_support_message">Спасибо за поддержку Minimo</string>
     <string name="loading">Загрузка…</string>
     <string name="support_via_review">Вы также можете поддержать проект, оставив отзыв в Play Маркете.</string>
     <string name="open_play_store">Открыть Play Маркет</string>
     <string name="send_feedback">Отправить отзыв</string>
     <string name="rate_application">Оценить приложение</string>
     <string name="about_app">О приложении</string>
-    <string name="about_app_description">Minimo — полностью бесплатный лаунчер с открытым исходным кодом. Он создан для тех, кто хочет разгрузить главный экран, и предлагает чистый минималистичный интерфейс без отвлекающих факторов.</string>
+    <string name="about_app_description">Lessly — полностью бесплатный лаунчер с открытым исходным кодом. Он создан для тех, кто хочет разгрузить главный экран, и предлагает чистый минималистичный интерфейс без отвлекающих факторов.</string>
     <string name="version">Версия</string>
     <string name="links">Ссылки</string>
 
@@ -207,7 +207,7 @@
 
     <!-- Current release notes. Update for each release, or leave blank to skip the dialog. -->
     <string name="whats_new_title">Что нового</string>
-    <string name="whats_new_description">• Добавлен виджет погоды для главного экрана.\n• Добавлен подробный экран экранного времени. Чтобы открыть его, выберите «Minimo» в пункте «Приложение экранного времени».\n• В меню приложений теперь свои настройки размера приложений, интервала и размера значков.\n• Более плавный свайп между главным экраном и меню приложений.\n• В пункте «Положение настроек Minimo» появился вариант «Скрыто», доступный при включённом параметре «Скрыть поиск в меню приложений».\n• Удалён параметр «„Назад“ открывает меню приложений».\n• Добавлены переводы на африкаанс, нидерландский и арабский языки.\n• Присоединяйтесь к сообществу на Reddit: /r/MinimoLauncher</string>
+    <string name="whats_new_description">Minimo Focus теперь называется Lessly Launcher. Все настройки сохранены.</string>
     <string name="time_size">Размер времени</string>
     <string name="date_battery_size">Размер даты и заряда</string>
     <string name="time_font">Шрифт времени</string>
@@ -267,7 +267,7 @@
     <string name="fahrenheit">Фаренгейт (°F)</string>
     <string name="refresh_interval">Интервал обновления</string>
     <string name="location_access">Доступ к местоположению</string>
-    <string name="location_access_description">Доступ к местоположению для Minimo отключён. Чтобы использовать текущее местоположение для погоды, разрешите его в настройках приложения.</string>
+    <string name="location_access_description">Доступ к местоположению для Lessly отключён. Чтобы использовать текущее местоположение для погоды, разрешите его в настройках приложения.</string>
     <string name="weather_feels_like">Ощущается</string>
     <string name="weather_high_low">Макс. / Мин.</string>
     <string name="weather_humidity">Влажность</string>

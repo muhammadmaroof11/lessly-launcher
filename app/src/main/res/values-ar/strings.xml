@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Minimo Launcher</string>
+    <string name="app_name">Lessly Launcher</string>
     <string name="app_tagline">شاشة رئيسية خالية من المشتتات</string>
 
     <string name="btn_continue">متابعة</string>
@@ -15,7 +15,7 @@
     <string name="customisation">التخصيص</string>
     <string name="set_default_launcher">التعيين كمشغّل افتراضي</string>
     <string name="settings">الإعدادات</string>
-    <string name="choose_minimo_as_your_default_launcher">اختر Minimo كمشغّل افتراضي</string>
+    <string name="choose_minimo_as_your_default_launcher">اختر Lessly كمشغّل افتراضي</string>
     <string name="skip">تخطي</string>
 
     <string name="left">يسار</string>
@@ -86,7 +86,7 @@
     <string name="enable_device_admin_first">فعّل مشرف الجهاز أولًا!</string>
     <string name="you_need_to_enable_admin_access_to_lock_the_screen">يجب تفعيل صلاحية المشرف لقفل الشاشة</string>
     <string name="accessibility_service_description">إذن تسهيل الاستخدام مطلوب لإيقاف الشاشة بالنقر مرتين</string>
-    <string name="enable_accessibility_permission_for_minimo">فعّل إذن تسهيل الاستخدام لتطبيق Minimo</string>
+    <string name="enable_accessibility_permission_for_minimo">فعّل إذن تسهيل الاستخدام لتطبيق Lessly</string>
     <string name="admin_enabled">تم تفعيل المشرف</string>
     <string name="admin_disabled">تم إيقاف المشرف</string>
     <string name="dismiss">إغلاق</string>
@@ -130,9 +130,9 @@
     <string name="get_started">البدء</string>
     <string name="reorder_favourites">إعادة ترتيب المفضلة</string>
     <string name="hide_app_drawer_search">إخفاء البحث في درج التطبيقات</string>
-    <string name="hide_app_drawer_search_description">عند إخفاء البحث في درج التطبيقات، يظهر «إعدادات Minimo» في قائمة درج التطبيقات</string>
-    <string name="minimo_settings">إعدادات Minimo</string>
-    <string name="minimo_settings_position">موضع إعدادات Minimo</string>
+    <string name="hide_app_drawer_search_description">عند إخفاء البحث في درج التطبيقات، يظهر «إعدادات Lessly» في قائمة درج التطبيقات</string>
+    <string name="minimo_settings">إعدادات Lessly</string>
+    <string name="minimo_settings_position">موضع إعدادات Lessly</string>
     <string name="auto">تلقائي</string>
     <string name="show_screen_time">إظهار مدة استخدام الجهاز</string>
     <string name="show_screen_time_description">إظهار أداة مدة استخدام الجهاز اليومية في الشاشة الرئيسية</string>
@@ -179,19 +179,19 @@
     <string name="compact_app_touch_area_description">حصر منطقة اللمس لكل تطبيق في محتواه الظاهر.</string>
     <string name="done_opens_first_app">زر «تم» يفتح أول تطبيق</string>
     <string name="done_opens_first_app_description">اضغط على «تم» في لوحة المفاتيح لفتح أول نتيجة بحث.</string>
-    <string name="become_a_supporter">كن داعمًا</string>
+    <string name="become_a_supporter">ادعم Minimo</string>
     <string name="supporter_title">داعم</string>
     <string name="supporter_description">هذا التطبيق مجاني بالكامل ومفتوح المصدر، وسيبقى كذلك. إذا أعجبك التطبيق وأردت دعم تطويره، يمكنك اختيار أحد الخيارات أدناه.</string>
     <string name="one_time_support">دعم لمرة واحدة</string>
     <string name="thank_you">شكرًا لك!</string>
-    <string name="thank_you_support_message">شكرًا لدعمك Minimo Launcher</string>
+    <string name="thank_you_support_message">شكرًا لدعمك Minimo</string>
     <string name="loading">جارٍ التحميل…</string>
     <string name="support_via_review">يمكنك أيضًا تقديم الدعم بكتابة مراجعة على متجر Play.</string>
     <string name="open_play_store">فتح متجر Play</string>
     <string name="send_feedback">إرسال ملاحظات</string>
     <string name="rate_application">تقييم التطبيق</string>
     <string name="about_app">حول التطبيق</string>
-    <string name="about_app_description">Minimo مشغّل مجاني بالكامل ومفتوح المصدر. صُمّم لمن يرغب في التخلص من الفوضى على شاشته الرئيسية، ويقدّم واجهة نظيفة وبسيطة خالية من المشتتات.</string>
+    <string name="about_app_description">Lessly مشغّل مجاني بالكامل ومفتوح المصدر. صُمّم لمن يرغب في التخلص من الفوضى على شاشته الرئيسية، ويقدّم واجهة نظيفة وبسيطة خالية من المشتتات.</string>
     <string name="version">الإصدار</string>
     <string name="links">الروابط</string>
 
@@ -209,7 +209,7 @@
 
     <!-- Current release notes. Update for each release, or leave blank to skip the dialog. -->
     <string name="whats_new_title">ما الجديد</string>
-    <string name="whats_new_description">• إضافة أداة الطقس إلى الشاشة الرئيسية.\n• إضافة عرض تفاصيل مدة استخدام الجهاز. لفتحه، اضبط «تطبيق مدة استخدام الجهاز» على «Minimo».\n• أصبح لدرج التطبيقات إعدادات خاصة به لحجم التطبيقات والمسافة بينها وحجم الرموز.\n• تمرير أكثر سلاسة بين الشاشة الرئيسية ودرج التطبيقات.\n• أصبح «موضع إعدادات Minimo» يتضمن خيار «مخفي»، ويتوفر عند تفعيل «إخفاء البحث في درج التطبيقات».\n• إزالة خيار «فتح الدرج بزر الرجوع».\n• إضافة الترجمات الأفريقانية والهولندية والعربية.\n• انضم إلى مجتمع Reddit على /r/MinimoLauncher</string>
+    <string name="whats_new_description">أصبح اسم Minimo Focus الآن Lessly Launcher. ستبقى إعداداتك كما هي.</string>
     <string name="time_size">حجم الوقت</string>
     <string name="date_battery_size">حجم التاريخ والبطارية</string>
     <string name="time_font">خط الوقت</string>
@@ -269,7 +269,7 @@
     <string name="fahrenheit">فهرنهايت (°F)</string>
     <string name="refresh_interval">فترة التحديث</string>
     <string name="location_access">الوصول إلى الموقع</string>
-    <string name="location_access_description">الوصول إلى الموقع غير مفعّل لتطبيق Minimo. لاستخدام موقعك الحالي في عرض الطقس، اسمح به في إعدادات التطبيق.</string>
+    <string name="location_access_description">الوصول إلى الموقع غير مفعّل لتطبيق Lessly. لاستخدام موقعك الحالي في عرض الطقس، اسمح به في إعدادات التطبيق.</string>
     <string name="weather_feels_like">درجة الإحساس</string>
     <string name="weather_high_low">العظمى / الصغرى</string>
     <string name="weather_humidity">الرطوبة</string>

@@ -42,6 +42,7 @@ import com.minimo.launcher.utils.LoadedAppIcon
 fun AppNameItem(
     modifier: Modifier,
     appName: String,
+    openCount: String? = null,
     isFavourite: Boolean,
     isHidden: Boolean,
     isShortcut: Boolean,
@@ -112,7 +113,7 @@ fun AppNameItem(
         contentAlignment = contentAlignment
     ) {
         Row(
-            modifier = (if (compactTouchArea) Modifier else Modifier.fillMaxWidth())
+            modifier = (if (compactTouchArea && openCount == null) Modifier else Modifier.fillMaxWidth())
                 .combinedClickable(
                     enabled = clickEnabled,
                     onClick = onClick,
@@ -145,7 +146,9 @@ fun AppNameItem(
 
             Text(
                 text = appName,
-                modifier = if (showAppIcon && appIconAlignment == AppIconAlignment.Right) {
+                modifier = if (openCount != null) {
+                    Modifier.weight(1f)
+                } else if (showAppIcon && appIconAlignment == AppIconAlignment.Right) {
                     Modifier.weight(1f, fill = false)
                 } else {
                     Modifier
@@ -194,6 +197,16 @@ fun AppNameItem(
                             )
                     )
                 }
+            }
+            if (openCount != null) {
+                Text(
+                    text = openCount,
+                    modifier = Modifier.padding(start = 12.dp),
+                    color = textColor,
+                    fontSize = textSize * 0.82f,
+                    maxLines = 1,
+                    style = LocalTextStyle.current.copy(shadow = shadow)
+                )
             }
         }
     }

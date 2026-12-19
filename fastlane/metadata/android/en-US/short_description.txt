@@ -1,1 +1,1 @@
-Minimalist launcher for focus: clean home screen, less clutter, less screen time
+A simple home screen with launch delays, daily limits and quick buttons

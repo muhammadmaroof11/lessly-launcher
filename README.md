@@ -1,20 +1,26 @@
-# Minimo Focus
+<img src="docs/lessly.png" width="84" alt="Lessly Launcher logo">
 
-An independent Android launcher based on [Minimo](https://github.com/VaibhavLakhera/minimo-launcher) by Vaibhav Lakhera and contributors. It keeps the text-first home screen and adds optional limits for distracting apps, plus quick access to people and everyday tasks. No subscription or account required.
+# Lessly Launcher
+
+**Less scrolling. More living.**
+
+A text-first Android launcher with optional daily limits for distracting apps and one-tap access to the people and shortcuts you choose. Based on [Minimo](https://github.com/VaibhavLakhera/minimo-launcher) by Vaibhav Lakhera and contributors. No subscription or account required.
 
 <p align="center">
-  <a href="https://cdn.jsdelivr.net/gh/muhammadmaroof11/minimo-focus@95f928963feb58e99442ef690af3e7beb2b51e3c/docs/demo.mp4">
-    <img src="docs/demo.gif" width="640" alt="Watch the 38-second Minimo Focus demo with narration. See a five-second launch delay, a daily game limit and quick buttons on Home.">
+  <a href="https://cdn.jsdelivr.net/gh/muhammadmaroof11/lessly-launcher@v1.39.0-lessly.1/docs/demo.mp4">
+    <img src="docs/demo.gif" width="640" alt="Watch the 38-second Lessly Launcher demo with narration. See a five-second launch delay, a daily game limit and quick buttons on Home.">
   </a>
 </p>
 
-[**Watch the 38-second demo**](https://cdn.jsdelivr.net/gh/muhammadmaroof11/minimo-focus@95f928963feb58e99442ef690af3e7beb2b51e3c/docs/demo.mp4) · [Download MP4](https://raw.githubusercontent.com/muhammadmaroof11/minimo-focus/master/docs/demo.mp4) · [English subtitles](docs/demo.en.srt)
+[**Watch the 38-second demo**](https://cdn.jsdelivr.net/gh/muhammadmaroof11/lessly-launcher@v1.39.0-lessly.1/docs/demo.mp4) · [Download MP4](https://raw.githubusercontent.com/muhammadmaroof11/lessly-launcher/master/docs/demo.mp4) · [English subtitles](docs/demo.en.srt)
 
 See what happens when you reach a one-minute daily limit and try to open the game again. The countdown runs in real time. Gameplay is sped up.
 
-[**Download Minimo Focus for Android**](https://github.com/muhammadmaroof11/minimo-focus/releases/latest) · Android 8.0 or newer
+[**Download Lessly Launcher for Android**](https://github.com/muhammadmaroof11/lessly-launcher/releases/latest) · Android 8.0 or newer
 
-Choose the **.apk** file under **Assets** and open it on your phone. You can try Minimo Focus before making it your default Home app. See the [setup guide](SETUP.md) for optional permissions and app limits.
+Already using Minimo Focus? Install the Lessly APK over your existing app to keep your settings. The app ID and signing key are unchanged.
+
+Choose the **.apk** file under **Assets** and open it on your phone. You can try Lessly Launcher before making it your default Home app. See the [setup guide](SETUP.md) for optional permissions and app limits.
 
 <p align="center">
   <img src="docs/home.png" width="23%" alt="Home with a live battery ring and a favorite contact">
@@ -31,11 +37,24 @@ Choose the **.apk** file under **Assets** and open it on your phone. You can try
 - **Favorite contacts** — Pick one number using the system picker or enter a name and number manually. Choose a prefilled dialer, a text draft or a direct call. Direct calls require your explicit choice and Android Phone permission. Texts always open a composer for review.
 - **App limits** — Long-press an app and choose **Delay and limits**. Assign a delay in seconds and a daily total in minutes. Add a session reminder, scheduled block or quiet hours if you want them. Zero or blank turns a numeric limit off.
 
+## Daily opens
+
+Long-press an app in **All Apps**, choose **Delay and limits**, and set **Maximum opens per day**. A count such as **3/5** appears to the right of the app name. Blank or zero disables the cap.
+
+<p align="center">
+  <img src="docs/opens.png" width="32%" alt="All Apps with one of five daily opens used beside Glow Tap">
+  <img src="docs/emergency.png" width="32%" alt="Emergency open with a private reason required for one extra launch">
+</p>
+
+When you run out of opens, choose **Need access?** and enter a reason of at least 21 characters to launch once more. Lessly discards the explanation. The counter includes extra launches, so it can show **6/5**. Each additional launch needs a new reason.
+
+Counts reset at local midnight. Only launches through Lessly count. Links, notifications, Recents and other launchers can bypass the count. Separate time limits and scheduled blocks still apply. [See how the limits work](SETUP.md#daily-open-limit).
+
 ## Permissions and limitations
 
 All new controls are optional. The launcher does not request full contacts or call-log access. Each chosen contact name and number is saved locally until replaced, reset or cleared. It does not automatically follow edits to your address book. Check the number before enabling one-tap calling.
 
-**Minimo Focus timer** uses Android Accessibility window-change events to identify the foreground package and return Home at the limit. The service does not request the screen hierarchy. Daily totals are local. **Notification access** lets the filter snooze ordinary alerts during the chosen hours. The filter does not save message contents. The upstream weather widget can use the internet.
+**Lessly Focus timer** uses Android Accessibility window-change events to identify the foreground package and return Home at the limit. The service does not request the screen hierarchy. Daily totals are local. **Notification access** lets the filter snooze ordinary alerts during the chosen hours. The filter does not save message contents. The upstream weather widget can use the internet.
 
 Limits support voluntary self-management. The launch countdown applies inside the launcher. Android may interrupt foreground detection, particularly with overlays, battery restrictions or multiple profiles. An alarm or alert can sound before Android snoozes it. Read the [setup and verification guide](SETUP.md) before relying on limits.
 
@@ -51,7 +70,7 @@ The debug APK is in `app/build/outputs/apk/foss/debug/`. A release build needs i
 
 ## Contributing
 
-[Report a Minimo Focus bug](https://github.com/muhammadmaroof11/minimo-focus/issues/new). Include your Android version, the Minimo Focus version, steps to reproduce the problem, and what you expected and saw. Please use fictional phone numbers in examples and remove personal information from screenshots and logs.
+[Report a Lessly Launcher bug](https://github.com/muhammadmaroof11/lessly-launcher/issues/new). Include your Android version, the Lessly Launcher version, steps to reproduce the problem, and what you expected and saw. Please use fictional phone numbers in examples and remove personal information from screenshots and logs.
 
 ## Credits
 

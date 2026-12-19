@@ -4,8 +4,8 @@
     <string name="bg_photo">Photo</string>
     <string name="bg_aurora">Aurora</string>
     <string name="bg_phone_details">Tap Phone to show your Android wallpaper. Changes in the system picker also affect your phone.</string>
-    <string name="bg_aurora_details">A slow, shifting glow in Minimo. Motion pauses in battery saver.</string>
-    <string name="bg_photo_details">Minimo keeps a private copy and crops it to fit. Removing the copy leaves your original untouched.</string>
+    <string name="bg_aurora_details">A slow, shifting glow in Lessly. Motion pauses in battery saver.</string>
+    <string name="bg_photo_details">Lessly keeps a private copy and crops it to fit. Removing the copy leaves your original untouched.</string>
     <string name="bg_pick_live">Open live wallpapers</string>
     <string name="bg_pick_photo">Choose photo</string>
     <string name="bg_change_photo">Change photo</string>
