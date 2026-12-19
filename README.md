@@ -2,14 +2,18 @@
 
 An independent Android launcher based on [Minimo](https://github.com/VaibhavLakhera/minimo-launcher) by Vaibhav Lakhera and contributors. It keeps the text-first home screen and adds optional limits for distracting apps, plus quick access to people and everyday tasks. No subscription or account required.
 
+[**Download Minimo Focus for Android**](https://github.com/muhammadmaroof11/minimo-focus/releases/latest) · Android 8.0 or newer
+
+Choose the **.apk** file under **Assets** and open it on your phone. You can try Minimo Focus before making it your default Home app. See the [setup guide](SETUP.md) for optional permissions and app limits.
+
 <p align="center">
-  <img src="docs/home.png" width="30%" alt="Home with a live battery ring and a favorite contact">
-  <img src="docs/actions.png" width="30%" alt="Long-press menu for a Home button">
-  <img src="docs/contact.png" width="30%" alt="Contact setup showing the direct-call option with a fictional number">
+  <img src="docs/home.png" width="23%" alt="Home with a live battery ring and a favorite contact">
+  <img src="docs/aurora.png" width="23%" alt="Home with the built-in Aurora background">
+  <img src="docs/actions.png" width="23%" alt="Long-press menu for a Home button">
+  <img src="docs/contact.png" width="23%" alt="Contact setup showing the direct-call option with a fictional number">
 </p>
 
 ## Start on Home
-
 - **Background** — Long-press empty space, open **Customisation** and choose **Phone** for the current Android wallpaper, **Photo** for a private image or **Aurora** for a gently moving background. Home and drawer visibility are independent.
 
 - **Clock** — The ring shows remaining battery. Tap the time to open alarms or the date to open your calendar. Clock visibility, alignment, format, battery ring and quick buttons are in **Settings → Customization**.
