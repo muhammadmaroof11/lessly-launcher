@@ -2,6 +2,16 @@
 
 An independent Android launcher based on [Minimo](https://github.com/VaibhavLakhera/minimo-launcher) by Vaibhav Lakhera and contributors. It keeps the text-first home screen and adds optional limits for distracting apps, plus quick access to people and everyday tasks. No subscription or account required.
 
+<p align="center">
+  <a href="https://cdn.jsdelivr.net/gh/muhammadmaroof11/minimo-focus@95f928963feb58e99442ef690af3e7beb2b51e3c/docs/demo.mp4">
+    <img src="docs/demo.gif" width="640" alt="Watch the 38-second Minimo Focus demo with narration. See a five-second launch delay, a daily game limit and quick buttons on Home.">
+  </a>
+</p>
+
+[**Watch the 38-second demo**](https://cdn.jsdelivr.net/gh/muhammadmaroof11/minimo-focus@95f928963feb58e99442ef690af3e7beb2b51e3c/docs/demo.mp4) · [Download MP4](https://raw.githubusercontent.com/muhammadmaroof11/minimo-focus/master/docs/demo.mp4) · [English subtitles](docs/demo.en.srt)
+
+See what happens when you reach a one-minute daily limit and try to open the game again. The countdown runs in real time. Gameplay is sped up.
+
 [**Download Minimo Focus for Android**](https://github.com/muhammadmaroof11/minimo-focus/releases/latest) · Android 8.0 or newer
 
 Choose the **.apk** file under **Assets** and open it on your phone. You can try Minimo Focus before making it your default Home app. See the [setup guide](SETUP.md) for optional permissions and app limits.
