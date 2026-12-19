@@ -1,48 +1,209 @@
 1
-00:00:00,240 --> 00:00:03,814
-You picked up your phone to make a call.
-How did you end up in a game?
+00:00:00,420 --> 00:00:02,720
+You pick up your phone to check the time.
 
 2
-00:00:04,080 --> 00:00:07,774
-Meet Lessly Launcher.
-A simpler home screen for Android.
+00:00:02,730 --> 00:00:04,920
+Ten minutes later, you're still on it.
 
 3
-00:00:08,230 --> 00:00:12,692
-Press and hold any game.
-Choose a launch delay, and set your daily limit.
+00:00:04,930 --> 00:00:06,700
+What did you even open it for?
 
 4
-00:00:14,730 --> 00:00:19,768
-Now, you have five seconds to decide.
-Open the game, or get back to your day.
+00:00:07,586 --> 00:00:11,406
+Someone in my family wanted to spend
+less time playing mobile games.
 
 5
-00:00:21,040 --> 00:00:24,110
-When your time is up,
-the Focus timer takes you home.
+00:00:11,416 --> 00:00:15,096
+They still enjoyed playing.
+They just wanted to know when to stop.
 
 6
-00:00:24,980 --> 00:00:26,898
-Your limit resets at midnight.
+00:00:15,976 --> 00:00:18,106
+That's why I built Lessly Launcher.
 
 7
-00:00:27,960 --> 00:00:30,550
-You can also limit how often
-you open an app.
+00:00:18,116 --> 00:00:21,996
+It's an Android home screen built
+on the open source Minimo project.
 
 8
-00:00:31,380 --> 00:00:34,690
-Need one more look? Type a reason
-to open it just once.
+00:00:22,006 --> 00:00:24,876
+I wanted something we could
+use without a subscription.
 
 9
-00:00:36,280 --> 00:00:39,470
-Keep the people and shortcuts
-you need just one tap away.
+00:00:25,978 --> 00:00:27,468
+Start with the clock.
 
 10
-00:00:40,510 --> 00:00:45,452
-Get Lessly Launcher on GitHub.
-Free and open source. No subscription.
+00:00:27,478 --> 00:00:30,398
+If all I wanted was the time,
+I'm already done.
+
+11
+00:00:30,408 --> 00:00:32,068
+I can put my phone down.
+
+12
+00:00:32,972 --> 00:00:36,522
+Underneath it, I keep a few
+names on a black background.
+
+13
+00:00:36,532 --> 00:00:38,542
+Without a grid of colorful icons,
+
+14
+00:00:38,552 --> 00:00:41,702
+it's easier for me to spot
+my calendar and move on.
+
+15
+00:00:42,436 --> 00:00:44,246
+Some things should be fast.
+
+16
+00:00:44,256 --> 00:00:47,966
+Hold a quick button and you can
+put a favorite contact right here.
+
+17
+00:00:47,976 --> 00:00:50,106
+Or leave the buttons off entirely.
+
+18
+00:00:50,844 --> 00:00:54,464
+When I need directions, I
+swipe up and start typing Maps.
+
+19
+00:00:54,474 --> 00:00:57,994
+That tiny bit of effort makes
+me name what I came here for.
+
+20
+00:00:58,724 --> 00:01:00,074
+Games are different.
+
+21
+00:01:00,084 --> 00:01:03,474
+Sometimes my thumb gets there
+before I've even decided to play.
+
+22
+00:01:03,484 --> 00:01:05,104
+Here's how I'd set one up.
+
+23
+00:01:06,156 --> 00:01:09,576
+Press and hold the game,
+then choose Delay and limits.
+
+24
+00:01:09,586 --> 00:01:12,536
+I'll give myself
+five seconds before it opens.
+
+25
+00:01:13,138 --> 00:01:14,578
+Now I have a choice.
+
+26
+00:01:14,588 --> 00:01:18,488
+Do I actually want to play, or am I
+just waiting for the kettle to boil?
+
+27
+00:01:19,588 --> 00:01:22,318
+If I change my mind,
+I can go straight back.
+
+28
+00:01:22,328 --> 00:01:26,228
+If I do want to play, there's a
+separate limit for how long I spend.
+
+29
+00:01:26,964 --> 00:01:29,164
+Say I've got fifteen minutes a day.
+
+30
+00:01:29,174 --> 00:01:31,804
+Ten minutes at lunch
+leaves five for tonight.
+
+31
+00:01:31,814 --> 00:01:34,494
+With the optional
+accessibility timer enabled,
+
+32
+00:01:34,504 --> 00:01:37,034
+Lessly takes me home when time runs out.
+
+33
+00:01:37,772 --> 00:01:40,982
+But what if I keep checking an
+app for just a few seconds?
+
+34
+00:01:40,992 --> 00:01:43,172
+A time limit barely catches that.
+
+35
+00:01:43,182 --> 00:01:46,312
+So I can also limit how often
+I open it through Lessly.
+
+36
+00:01:47,044 --> 00:01:49,204
+I'll set this one to one open a day.
+
+37
+00:01:49,214 --> 00:01:51,364
+The count sits right beside the name.
+
+38
+00:01:51,374 --> 00:01:54,504
+After that first visit,
+the next tap stops here.
+
+39
+00:01:55,606 --> 00:01:57,516
+Of course, plans change.
+
+40
+00:01:57,526 --> 00:02:01,556
+Maybe a friend sent a job posting,
+and applications close tonight.
+
+41
+00:02:02,286 --> 00:02:06,236
+Under Need access, I can write down
+exactly why I'm going back in.
+
+42
+00:02:06,246 --> 00:02:09,906
+It takes more than twenty characters
+to unlock one extra visit.
+
+43
+00:02:09,916 --> 00:02:11,926
+That's enough time to think it through.
+
+44
+00:02:12,922 --> 00:02:15,562
+If you're trying Lessly,
+start with one app.
+
+45
+00:02:15,572 --> 00:02:16,882
+Give it a five-second pause,
+
+46
+00:02:16,892 --> 00:02:20,812
+and see how often you decide
+you didn't need to open it after all.
