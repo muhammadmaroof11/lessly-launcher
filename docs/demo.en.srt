@@ -1,0 +1,38 @@
+1
+00:00:00,240 --> 00:00:03,814
+You picked up your phone to make a call.
+How did you end up in a game?
+
+2
+00:00:04,080 --> 00:00:07,870
+Meet Minimo Focus.
+A simpler home screen for Android.
+
+3
+00:00:08,230 --> 00:00:12,692
+Press and hold any game.
+Choose a launch delay, and set your daily limit.
+
+4
+00:00:14,730 --> 00:00:19,768
+Now, you have five seconds to decide.
+Open the game, or get back to your day.
+
+5
+00:00:21,040 --> 00:00:24,110
+When your time is up,
+the Focus timer takes you home.
+
+6
+00:00:24,980 --> 00:00:26,898
+Your limit resets at midnight.
+
+7
+00:00:28,070 --> 00:00:31,260
+Keep the people and shortcuts
+you need just one tap away.
+
+8
+00:00:32,500 --> 00:00:37,442
+Get Minimo Focus on GitHub.
+Free and open source. No subscription.
