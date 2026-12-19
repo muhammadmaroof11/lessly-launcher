@@ -120,13 +120,12 @@ class PreferenceHelper @Inject constructor(
     private fun <T> observe(read: (Preferences) -> T): Flow<T> =
         preferences.data.map(read).distinctUntilChanged()
 
-    suspend fun setIsIntroCompleted(isCompleted: Boolean) {
+    suspend fun completeIntro(showQuickButtons: Boolean) {
         preferences.edit {
-            Prefs.introCompleted.write(it, isCompleted)
-            if (isCompleted) {
-                val handledBuild = it[Prefs.whatsNewHandledBuild] ?: 0
-                Prefs.whatsNewHandledBuild.write(it, maxOf(handledBuild, BuildConfig.VERSION_CODE))
-            }
+            Prefs.showQuickButtons.write(it, showQuickButtons)
+            Prefs.introCompleted.write(it, true)
+            val handledBuild = it[Prefs.whatsNewHandledBuild] ?: 0
+            Prefs.whatsNewHandledBuild.write(it, maxOf(handledBuild, BuildConfig.VERSION_CODE))
         }
     }
 
@@ -405,6 +404,7 @@ object Prefs {
     // Clock and widgets
     val showHomeClock = boolPref("KEY_SHOW_HOME_CLOCK", true)
     val batteryRing = boolPref("FOCUS_BATTERY_RING", true)
+    // Earlier builds showed buttons without writing a value. New installs save an explicit choice.
     val showQuickButtons = boolPref("FOCUS_QUICK_BUTTONS", true)
     val quickButtons = List(3) { stringPref("FOCUS_BUTTON_$it") }
     val homeClockAlignment = enumPref("KEY_HOME_CLOCK_ALIGNMENT", HomeClockAlignment.Center)

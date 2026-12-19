@@ -1,5 +1,6 @@
 <resources>
-    <string name="focus_update">Long-press empty space and open Customisation to try Aurora, choose a photo or show your phone wallpaper.\n\nTap the clock for alarms or the date for your calendar. Long-press a bottom button to add a favourite contact or shortcut.</string>
+    <string name="focus_update">Quick buttons are now optional during setup. Your current choice is unchanged.\n\nLong-press empty space on Home and open Customization to show or hide the buttons. Hiding them keeps your shortcuts.</string>
+    <string name="focus_buttons_intro">Add Phone, All apps and Camera to the bottom of Home. You can change this later in Settings.</string>
     <string name="focus_ring">Battery ring around time</string>
     <string name="focus_buttons">Show quick buttons</string>
     <string name="quick_phone">Phone</string>

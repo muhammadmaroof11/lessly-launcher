@@ -6,7 +6,11 @@ Personal Android fork of [Minimo](https://github.com/VaibhavLakhera/minimo-launc
 
 The clock and battery ring are on by default. Tap the time for alarms or the date for the calendar. Long-press empty space and choose **Customization** to change the time format or hide the battery ring or buttons. In a short window the regular clock replaces the ring to leave room for your apps.
 
-The three buttons start as Phone, All apps and Camera. Long-press any button to choose an app, a pinned shortcut, a favorite contact or a new calendar event. To delete an assignment, long-press the button and choose **Restore default**. Hiding the row preserves its assignments.
+On the welcome screen, leave **Show quick buttons** off for a plain Home screen, or turn it on to add Phone, All apps and Camera along the bottom. You can always swipe up to see all apps.
+
+<img src="docs/welcome.png" width="250" alt="Fresh installation with Show quick buttons switched off above Get Started">
+
+To change this later, long-press empty space on Home and open **Customization → Show quick buttons**. Long-press a button to choose an app, a pinned shortcut, a favorite contact or a new calendar event. Choose **Restore default** to clear an assignment. Hiding the row preserves its assignments. Updating from an older version keeps your current layout.
 
 ## Choose a background
 
